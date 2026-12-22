@@ -211,6 +211,17 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
 .point-receipt dt,.point-receipt dd{margin:0;padding:.35rem 0;border-top:1px solid #ffffff23}.point-receipt dd{text-align:right;padding-left:.6rem;font-variant-numeric:tabular-nums;font-weight:800;color:#aaf4ce;white-space:nowrap}
 .point-receipt .receipt-dim{color:#ded0ee}.point-receipt .receipt-total{font-weight:850;color:#fff1bf}.point-receipt p{margin:0 0 .65rem;font-size:.73rem;line-height:1.35;color:#ded0ee}
 #ovl-pause{overflow:auto;padding-bottom:max(20px,env(safe-area-inset-bottom));background:#160e27f5}
+#ovl-card{width:min(100%,400px);display:grid;gap:7px;align-content:start;text-align:center;background:linear-gradient(160deg,#382a50,#251930);border:1px solid #c4a2e66e;border-radius:16px;padding:13px 12px;box-shadow:0 12px 26px #0c07198f}
+#ovl-card>*{margin:0}#ovl-title{line-height:1.08;font-size:clamp(1.35rem,6.2vw,1.75rem);color:#fff2d8}#ovl-mode{margin:0;color:#dfc2f5;font-weight:820;font-size:.73rem;line-height:1.15}
+#ovl-card #ovl-note{font-weight:760;color:#f3e1fa}#ovl-card #ovl-keep{font-size:.84rem;color:#c7f2e4;line-height:1.22}
+#ovl-card #ovl-keep[data-kind="warn"]{color:#ffe0ae}#ovl-card #ovl-rule{margin:0;font-size:.78rem;line-height:1.25;color:#decde9}
+#ovl-card .big,#ovl-card .sound-btn{margin:0;width:100%;min-height:44px;padding:7px 8px;font-size:.88rem;line-height:1.15}
+#ovl-main,#ovl-confirm{display:grid;gap:6px}#ovl-main[hidden],#ovl-confirm[hidden]{display:none}#ovl-discard{background:#673447;color:#ffe7ef;border:1px solid #fc9fb2a0}
+@media(max-height:480px) and (orientation:landscape){
+ #ovl-pause{-webkit-text-size-adjust:100%;text-size-adjust:100%;padding:10px}#ovl-card{width:min(100%,610px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;text-align:left}
+ #ovl-card .pause-context{grid-column:1;grid-row:1/3}#ovl-card :is(#ovl-main,#ovl-confirm){grid-column:2;grid-row:1}#ovl-card .sound-btn{grid-column:2;grid-row:2}
+}
+#ovl-card .pause-context{display:grid;gap:6px;align-content:start}#ovl-card .pause-context>*{margin:0}
 @media(max-width:360px){.topbar{padding-inline:7px;gap:4px}.topbar .who,.topbar .pts,.topbar .timer{font-size:.84rem}.topbar .timer{padding-inline:6px;min-width:42px}#klisterbar{font-size:.72rem}.sprintrow p{font-size:.76rem}}
 @media(max-height:620px){#arena{width:min(100%,520px,max(155px,calc((100dvh - 250px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.75)))}#scr-chain #chainboard{max-width:min(420px,max(165px,calc(100dvh - 246px)))}#scr-chain .sprintrow{margin-top:5px}}
 @media(prefers-reduced-motion:reduce){.placed,.chain-spark,.tile.just-revealed{animation:none!important}}
@@ -257,6 +268,13 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
 @keyframes actor-breathe{0%,100%{transform:scale(1)}50%{transform:scale(.95,1.07) translateY(-.35px)}}@keyframes actor-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
 @keyframes guard-watch{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-.6px)}}@keyframes actor-squash{from{transform:scale(.88,1.14)}to{transform:scale(1.1,.9)}}@keyframes guard-impact{0%{filter:brightness(1.8)}30%{transform:translateX(-2px)}60%{transform:translateX(1px)}100%{filter:none;transform:none}}
 .chain-spark[data-tone="guard"]{border-style:dashed;width:39px;height:39px}.chain-spark[data-tone="bubble"]{width:34px;height:34px;border-color:#b9ebff}
+#hu-feedback{height:36px;min-height:36px}
+.hu-cues{width:100%;display:flex;flex-wrap:wrap;gap:3px 4px;align-content:center;align-items:center;justify-content:center}
+.hu-cues span{font-size:.68rem;line-height:1.05;font-weight:800;padding:2px 5px;border:1px solid #9bc7ed75;border-radius:5px;background:#29384d;color:#ebf4ff;white-space:nowrap}
+.hu-cues [data-cue="score"]{color:#a8f6d9;background:#243f37;border-color:#afedcc70}
+.hu-cues [data-cue="ice"]{color:#ceefff;background:#243f61;border-style:dashed;border-color:#9bddff}
+.hu-cues [data-cue="time"],.hu-cues [data-cue="picture"]{color:#ffedbd;background:#4c3a26;border-color:#f3cf827d}
+#arena.hu-frozen .arena-glass{border:2px dashed #9ee7ff}
 #scr-hunt .legend{color:#e0ebf7}.arena-glass{position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 15px #0c10374a,inset 0 1px #bbf5ff27}
 /* Sprint: give the landing shape before the drop, independent of color. */
 .cell.preview-good,.cell.preview-bad{position:relative}
@@ -264,7 +282,14 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
 .cell.preview-good::before{inset:4px;border-radius:5px;background:var(--piece-color);opacity:.28;border:1px solid #ffffff88}
 .cell.preview-anchor::after{inset:4px auto auto 4px;width:7px;height:7px;border:1.5px solid #ffffffcf;border-bottom:0;border-right:0;border-radius:2px 0 0}
 .cell.preview-bad::after{inset:5px;border-radius:4px;background:repeating-linear-gradient(135deg,transparent 0 5px,#fb91b43b 5px 7px)}
-#sp-feedback.on{min-height:22px}.sprintrow .sp-shortkey{font-size:.7rem;color:#d7c3e5}
+#sp-feedback{height:39px;min-height:39px;color:#ebe1f8}
+#sp-feedback.on{min-height:39px}
+.sp-award{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;gap:3px 4px;width:100%;line-height:1}
+.sp-award strong,.sp-award span{border-radius:5px;border:1px solid #a9dfc54d;padding:2px 4px;white-space:nowrap;font-size:.66rem;color:#dbf9ea;background:#233e39}
+.sp-award strong{color:#aaffd7;font-weight:850}.sp-award .sp-award-double{background:#492c59;color:#f9d6ff;border-color:#ed9df382}.sp-award .sp-award-gold{background:#553f23;color:#fff0bc;border-color:#ffd279a8}
+.sp-award .sp-award-spent,.sp-award .sp-award-ready{background:#293b56;color:#dbeeff;border-color:#92caef76}.sp-award .sp-award-ready{color:#fff1bf;border-style:dashed}
+@media(max-width:360px){#scr-sprint .topbar>.stage-clock{width:74px}#scr-sprint.charged #sp-pts{font-size:.76rem;padding:3px 4px}}
+.sp-award .sp-award-reset{background:none;color:#ecdcf5;border:0}.sprintrow .sp-shortkey{font-size:.7rem;color:#d7c3e5}
 #scr-sprint.dragging #board{border-color:#c8a6db}.sp-preview-label{border-radius:6px;background:#29263d;color:#dffbea;padding:3px 7px}
 @media(prefers-reduced-motion:no-preference){.cell.placed{animation:place-gel .23s cubic-bezier(.2,.9,.3,1.3) both}}
 /* The preview trace is drawn in the board's real pixels. */
@@ -272,6 +297,24 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
 .ch.chain-next:not(.path){outline:1px dashed #cdb2eace;outline-offset:-3px}
 #ch-preview[data-reward="true"]{color:#ffe596}.chain-preview{line-height:1.35;padding:3px 1px;min-height:29px}
 .ch.chain-land{box-shadow:inset 0 0 0 3px #e9fff0,0 0 8px #aef2bb70!important}.ch.guard-preview:after{content:"";position:absolute;inset:0;border:2px dashed #ffe596;border-radius:9px;pointer-events:none}.ch.bubble-preview{box-shadow:inset 0 0 0 2px #e4f9ff!important}.ch.guard-preview .guard-eyes{filter:brightness(1.25)}
+@media(max-height:480px) and (orientation:landscape){#scr-chain:not(.guided){-webkit-text-size-adjust:100%;text-size-adjust:100%}}
+#scr-chain:not(.guided) .sprintrow button{min-height:44px;padding-inline:8px;font-size:clamp(.90rem,3.1vw,1rem);line-height:1.1}
+#scr-chain #ch-confirm:not([data-skip]){white-space:nowrap}
+#ch-preview{display:grid;grid-template-rows:1.2rem 1.15rem 1.70rem;align-items:center;padding:1px 0 2px;min-width:0;line-height:1.12}
+#ch-preview-main{font-size:.93rem}#ch-preview-path{font-size:.75rem;color:#efe1f9}#ch-preview-bonus{font-size:.71rem;color:#cfeafe;align-self:start}
+#ch-preview-path[data-color="0"]{color:#c0e9ff}#ch-preview-path[data-color="1"]{color:#ffefae}#ch-preview-path[data-color="2"]{color:#ffcee6}#ch-preview-path[data-color="3"]{color:#ffdbb5}
+#ch-preview[data-last="true"] #ch-preview-main{color:#bafde3}
+#ch-preview[data-last="true"][data-reward="true"] #ch-preview-main{color:#ffe596}
+#chainboard .ch.last-landing{outline:2px solid #c6ffea;outline-offset:-3px}
+#chainboard .ch.last-landing[data-reward="true"]{outline:2px double #ffe596;outline-offset:-3px}
+#chainboard .land-tag{position:absolute;bottom:1px;right:1px;min-width:13px;height:13px;border-radius:4px;display:grid;place-items:center;font-size:10px;line-height:1;background:#1d3d38;color:#c6ffea;z-index:3;pointer-events:none}
+#chainboard .ch.last-landing[data-reward="true"] .land-tag{background:#533c27;color:#ffedb2}
+#chainboard .ch.last-landing:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+
+#chainboard .ch.marked-preview{box-shadow:inset 0 0 0 2px #daf3ff!important;outline:2px dotted #2f5180;outline-offset:-5px}
+@media(max-height:620px) and (orientation:portrait){#scr-chain.active:not(.guided) #chainboard{max-width:min(100%,420px,max(165px,calc(100dvh - 304px)))}}
+@media(max-width:375px){#scr-chain .chain-hud{gap:3px}#scr-chain #ch-hint{font-size:.77rem}#scr-chain #ch-charge{font-size:.72rem}}
+
 #gc-lessons:not([hidden])>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px}#gc-lessons>div>b,#gc-lessons>div>span{grid-column:1}#gc-lessons .drill{grid-column:2;grid-row:1/3;font-size:.73rem;padding:6px 9px;min-height:42px;box-shadow:none}#gc-lessons.hide-drills .drill{display:none}
 #ovl-note{margin-bottom:0}#ovl-rule{margin:8px auto 5px;font-size:.91rem;color:#e6d7f3}#ovl-rule:empty{display:none}
 #scr-sprint #board{border-color:#dfa1d0a0;background:radial-gradient(100% 85% at 16% 0%,#62406480,transparent 60%),linear-gradient(155deg,#382747,#23192d)}
@@ -295,6 +338,24 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
 .topbar>.timer:where(#sp-time,#hu-time)[data-low="true"]{border:1px solid #ff9ab561;color:#fff}
 #sp-feedback[data-kind="gold"]{background:linear-gradient(90deg,transparent,#ffd26d24 50%,transparent);color:#ffeaa6}
 #sp-feedback[data-kind="double"]{color:#ffe0fb;background:linear-gradient(90deg,transparent,#c88afc2a 50%,transparent)}
+#scr-sprint .cell.still-pop{outline:2px solid #a4e9cc;outline-offset:-4px}
+#scr-sprint .cell.still-pop[data-pop="double"]{outline-style:dashed;outline-color:#f4a7fe}
+#scr-sprint .cell.still-pop[data-pop="jackpot"]{outline:3px double #ffe99f;outline-offset:-5px}
+#scr-sprint #board .cell{position:relative}
+#scr-sprint .sp-rail{position:absolute;inset:3px;z-index:1;pointer-events:none;--rail:#beffe1}
+#scr-sprint [data-pop="double"] .sp-rail{--rail:#ffb3ed}#scr-sprint [data-pop="jackpot"] .sp-rail{--rail:#ffe9a4}
+#scr-sprint .sp-rail::before,#scr-sprint .sp-rail::after{content:"";position:absolute;background:var(--rail);border-radius:3px;box-shadow:0 0 0 1px #251339;display:none;pointer-events:none}
+#scr-sprint .sp-rail[data-axis~="row"]::before{display:block;top:calc(50% - 1px);height:2px;left:-4px;right:-4px}
+#scr-sprint .sp-rail[data-axis~="col"]::after{display:block;left:calc(50% - 1px);width:2px;top:-4px;bottom:-4px}
+#scr-sprint .sp-rail[data-ends~="left"]::before{left:3px}#scr-sprint .sp-rail[data-ends~="right"]::before{right:3px}
+#scr-sprint .sp-rail[data-ends~="top"]::after{top:3px}#scr-sprint .sp-rail[data-ends~="bottom"]::after{bottom:3px}
+#scr-sprint .cell.flash:has(.sp-rail)::after{content:none}
+#scr-sprint .sp-land-mark{position:absolute;z-index:2;inset:3px;pointer-events:none;border:2px solid #ffffabbf;border-top-color:#fff8d1;border-right-color:#fff8d1;border-bottom-color:transparent;border-left-color:transparent;border-radius:6px}
+#scr-sprint .cell.placed{animation:none}
+@keyframes sprint-pop-fixed{0%{background-color:#4a3b65}100%{background-color:#171222}}
+@keyframes sprint-land-ink{0%{opacity:.35;scale:.8}60%{opacity:1;scale:1.12}100%{opacity:1;scale:1}}
+@media(prefers-reduced-motion:no-preference){#scr-sprint .cell.flash{animation-name:sprint-pop-fixed}#scr-sprint .cell.placed .sp-land-mark{animation:sprint-land-ink .21s ease-out both}}
+
 #scr-sprint .cell.flash[data-pop="double"]::after{content:"✧";color:#ffcfef}#scr-sprint .cell.flash[data-pop="jackpot"]::after{color:#fff0b8;text-shadow:0 0 6px #fff3b2}
 .end-round-wrap{margin:0 0 9px}.end-round-wrap h3{font-size:.85rem;margin:0 0 5px;color:#f1d7ff}.end-round-wrap .duel-ledger{margin-top:4px}
 #scr-guide #gc-lessons>div{border-left:2px solid var(--lesson);background:linear-gradient(110deg,var(--tint),#231b34 62%)}#scr-guide #gc-lessons>div:nth-child(1){--lesson:#ffc1dd;--tint:#442b44}#scr-guide #gc-lessons>div:nth-child(2){--lesson:#aeeaff;--tint:#294159}#scr-guide #gc-lessons>div:nth-child(3){--lesson:#d5b4ff;--tint:#433263}
@@ -302,6 +363,26 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
 @media(max-height:595px) and (min-width:300px){#scr-sprint.guided #board,#scr-chain.guided #chainboard{max-width:min(100%,max(153px,calc(100dvh - 350px)))}.guided #arena{width:min(100%,max(128px,calc((100dvh - 330px)*.75)))}.guided .guide-dock:not(:empty){padding-block:6px}.guided .guide-go{margin-top:5px}.guided .topbar{min-height:53px}}
 @media(prefers-reduced-motion:no-preference){.cell.flash[data-pop="double"]{animation-duration:.53s}.cell.flash[data-pop="jackpot"]{animation-duration:.59s}.result-mark svg{animation:land-badge .45s cubic-bezier(.18,.78,.25,1.18) both}@keyframes land-badge{0%{transform:translateY(6px) scale(.76);opacity:0}100%{transform:none;opacity:1}}}
 
+/* Matchslut: resultat och nästa steg före den långa historiken. */
+#scr-end{align-items:center;justify-content:start;gap:8px;padding-top:max(12px,env(safe-area-inset-top))}
+#scr-end .end-layout{display:grid;gap:8px;width:min(100%,440px);align-items:start;grid-template-columns:minmax(0,1fr)}
+#scr-end .end-head{min-width:0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:3px 8px;align-items:center;text-align:left}
+#scr-end .end-head .eyebrow{grid-column:2;grid-row:1;margin:0;text-align:left;font-size:.65rem}
+#scr-end .end-head h1{grid-column:2;grid-row:2;line-height:1.08;margin:0;text-align:left;font-size:clamp(1.4rem,6.6vw,2rem)}
+#scr-end .end-head #end-mark{grid-column:1;grid-row:1/3;width:44px;height:44px;margin:0}#scr-end .end-head #end-mark svg{width:29px;height:29px}
+#scr-end #end-decision{grid-column:1/-1;margin:3px 0 0;min-width:0}#scr-end #end-decision p{font-size:.80rem;line-height:1.27}
+#scr-end .end-actions{display:grid;gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start}
+#scr-end .end-actions button{width:100%;min-height:44px;margin:0;padding:6px 5px;font-size:.84rem;line-height:1.17}#scr-end .end-actions button[hidden]{display:none}
+#scr-end .end-actions #end-share{grid-column:1/-1}
+#scr-end .end-actions #end-home{grid-column:1/-1}#scr-end .end-actions #end-replay[hidden]~#end-home{grid-column:auto}
+#scr-end .end-actions #end-replay[hidden]~#end-rematch{grid-column:auto}
+#scr-end .end-detail{display:grid;gap:7px;min-width:0}#scr-end .end-detail :is(#end-body,#end-rewards,#end-rival){width:100%;max-width:none;margin:0;padding:9px}
+#scr-end .end-detail .end-round-wrap{margin-bottom:0}#scr-end .end-detail .duel-ledger{margin-bottom:0}
+@media(max-height:480px) and (orientation:landscape){
+ #scr-end{-webkit-text-size-adjust:100%;text-size-adjust:100%}#scr-end .end-layout{width:min(100%,715px);grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:6px 10px;grid-template-rows:auto 1fr}
+ #scr-end .end-head{grid-column:1;grid-row:1}#scr-end .end-actions{grid-column:1;grid-row:2}#scr-end .end-detail{grid-column:2;grid-row:1/3}
+ #scr-end .end-head h1{font-size:1.26rem}#scr-end .end-head .eyebrow{font-size:.61rem}#scr-end #end-decision{padding:6px 7px}#scr-end .end-actions button{font-size:.8rem}
+}
 /* Finalens efterspel */
 #end-replay[hidden]{display:none}
 #scr-replay{padding-top:max(11px,env(safe-area-inset-top));justify-content:flex-start;gap:8px}
@@ -331,6 +412,27 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
  #rp-back{width:min(100%,555px)}
  .replay-board .ch{border-radius:5px}
 }
+/* Reprisen: samma drag som i matchen, med egen snabbnavigering. */
+#scr-replay .replay-title{width:min(100%,555px);display:flex;justify-content:space-between;align-items:center;gap:8px}
+#scr-replay .replay-title h2{font-size:clamp(1.13rem,4vw,1.4rem);text-align:left}
+#scr-replay .replay-title #rp-back{width:auto;flex:none;min-height:44px;padding:5px 10px;white-space:nowrap}
+#rp-jumps{width:min(100%,555px);min-width:0}#rp-jump-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#rp-jump-buttons[hidden],#rp-jump-long[hidden]{display:none}
+#rp-jump-buttons button{min-width:0;min-height:44px;padding:3px 2px;border-radius:8px;display:grid;place-content:center;gap:1px;line-height:1.01;background:#302643;color:#eddefa;box-shadow:none;font-size:.90rem;font-variant-numeric:tabular-nums}
+#rp-jump-buttons button small{font-size:.66rem;color:#dfcce9;font-weight:720}
+#rp-jump-buttons button[aria-current="step"]{outline:2px solid #c7ffe3;outline-offset:-2px;background:#285349;color:#f1fff8}
+#rp-jump-buttons button[aria-current="step"] small{color:#d7faeb}
+#rp-jump-buttons button:focus-visible{outline:3px solid #ffe49f;outline-offset:-3px}
+#rp-jump-long{display:flex;align-items:center;gap:8px;color:#e8d9f5;font-size:.85rem}#rp-jump-select{min-height:44px;font:inherit;width:100%;min-width:0;padding:4px 8px;background:#302643;color:#fff;border:1px solid #b69bc5;border-radius:8px}
+#scr-replay .replay-head{padding-bottom:5px;border-bottom:1px solid #c8a9e144}#scr-replay .replay-card{margin:0;background:#261e38;border-color:#bb96d45e}
+#rp-parts .stat[data-replay="total"]{margin-top:3px;border-top:1px solid #c8a9e144;color:#e4c9f9;font-weight:800}
+#rp-parts .stat[data-replay="guard"]{color:#ffe4ba}#rp-parts .stat[data-replay="bubble"]{color:#c2e8ff}#rp-parts .stat span:last-child{flex:none;font-variant-numeric:tabular-nums}
+.replay-board .replay-action{position:absolute;right:0;bottom:0;z-index:3;font-size:.55rem;line-height:1;padding:2px 3px;background:#33223d;color:#fff6d7;border-radius:4px;pointer-events:none}
+.replay-board .replay-guard{outline:2px dashed #ffe49f;outline-offset:-2px}
+.replay-board .replay-bubble .replay-action{background:#234c64;color:#e8f9ff}
+@media(min-width:460px){#rp-jump-buttons{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-height:620px) and (orientation:portrait){#scr-replay .replay-board{width:min(100%,max(170px,calc(100dvh - 374px)))}#scr-replay{gap:5px}#scr-replay .eyebrow{display:none}}
+@media(max-height:480px) and (orientation:landscape){#scr-replay{-webkit-text-size-adjust:100%;text-size-adjust:100%}.replay-shell{grid-template-columns:minmax(0,min(43vw,calc(100dvh - 126px))) minmax(0,1fr)}#scr-replay .replay-board{margin:0 auto}#scr-replay .replay-card{padding:5px 8px}.replay-card .stat{padding:2px 1px}#rp-steps{margin:3px 0}.replay-side{gap:4px}}
 /* Dagens fyra: eget träningsläge, aldrig en del av länkmatcherna. */
 #btn-daily{width:min(100%,340px);padding:10px 14px;margin:10px 0 0;text-align:left;color:#fff4d8;border:1px solid #fcd47f8c;background:linear-gradient(125deg,#48305b,#392940 63%,#4e364a);min-height:57px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
 #btn-daily strong{display:block;font-size:1rem}#btn-daily small{display:block;color:#eed7b1;font-size:.72rem;margin-top:3px;line-height:1.25}
@@ -343,6 +445,21 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
 #daily-parts{width:min(100%,340px)}
 #daily-parts .stat{padding-block:4px}
 #scr-daily button{margin-top:2px}
+#scr-daily .daily-result{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:min(100%,380px)}
+#scr-daily .daily-overview{display:grid;gap:6px;justify-items:center;text-align:center;align-content:start;min-width:0}
+#scr-daily .daily-overview :is(h2,.eyebrow){margin:0}#scr-daily .daily-overview h2{line-height:1.08}
+#scr-daily .daily-score{width:100%;padding:10px 8px}#daily-compare{font-size:.79rem;min-height:1em}#daily-compare[data-delta="up"]{color:#b4fed7}#daily-compare[data-delta="down"]{color:#ffe6b3}
+#daily-compare[hidden]{display:none}#scr-daily .daily-drill{display:grid;gap:6px;align-content:start;min-width:0}
+#daily-parts{width:100%;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#scr-daily #daily-parts button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:49px;min-width:0;padding:3px 1px;margin:0;font-size:.82rem;border-radius:9px;white-space:nowrap;box-shadow:none;background:#352647;color:#fff2d8;line-height:1.12}
+#scr-daily #daily-parts button span:first-child{font-size:.69rem;color:#e4d4f0;font-weight:750}#scr-daily #daily-parts button[aria-pressed="true"]{background:#315449;outline:2px solid #b5f9d4;outline-offset:-2px}#scr-daily #daily-parts button:focus-visible{outline:3px solid #ffe49c;outline-offset:-3px}
+#daily-detail{box-shadow:none;margin:0;min-height:91px;padding:9px 10px;background:#292037;border-color:#ad8bc267;width:100%}#daily-detail h3{font-size:.88rem;color:#f0ddff;margin:0 0 5px}#daily-detail p{font-size:.78rem;color:#dfd1ec;line-height:1.35;margin:0}#daily-detail p+p{margin-top:4px}#daily-detail #daily-charge{color:#fcdfae}#daily-charge[hidden]{display:none}
+#scr-daily .daily-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}#scr-daily .daily-actions button{width:100%;min-height:44px;line-height:1.14;font-size:.89rem;padding:6px 5px;margin:0}
+@media(max-height:480px) and (orientation:landscape){
+ #scr-daily{-webkit-text-size-adjust:100%;text-size-adjust:100%}#scr-daily .daily-result{grid-template-columns:minmax(0,205px) minmax(0,1fr);width:min(100%,620px);gap:7px 10px}
+ #scr-daily .daily-overview{grid-column:1;grid-row:1}#scr-daily .daily-drill{grid-column:2;grid-row:1/3}#scr-daily .daily-actions{grid-column:1;grid-row:2;grid-template-columns:minmax(0,1fr)}
+ #scr-daily .daily-overview h2{font-size:1.16rem}#scr-daily .daily-overview .eyebrow{font-size:.68rem}#scr-daily .daily-score{padding-block:6px}#scr-daily .daily-actions button{font-size:.84rem}
+}
 @media(max-height:460px) and (orientation:landscape){
  #scr-chain.active:not(.guided){display:grid;grid-template-columns:minmax(158px,min(44vw,calc(100dvh - 93px))) minmax(0,270px);grid-template-rows:auto max-content max-content auto max-content;gap:3px 12px;align-content:start;justify-content:center}
  #scr-chain.active:not(.guided) .topbar{grid-column:1/-1;width:100%;max-width:none}
@@ -364,6 +481,9 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
 #hunt-chain i:nth-child(2){width:15px;height:15px}#hunt-chain i:nth-child(3){width:18px;height:18px}
 #hunt-chain i.done{border-style:solid;color:#101525;background:#adf8de}
 #hunt-chain i.next{outline:1px solid #fff;outline-offset:1px;border-style:solid}
+#hunt-chain[data-state="growth"]{border-color:#c9a3e089}#hunt-chain[data-state="growth"] #hunt-chain-label{color:#f1d9ff}
+#hunt-chain[data-state="target"] .hu-orbs .next{background:#efe6ff;border-color:#39215e;color:#1d0f33;border-radius:4px}
+#hunt-chain[data-state="spent"] #hunt-chain-label{color:#eaddf9}
 #scr-hunt.guided #hunt-chain{display:none}
 @media(max-height:460px) and (orientation:landscape){
  #scr-hunt.active:not(.guided){display:grid;grid-template-columns:minmax(128px,min(44vw,calc((100dvh - 100px)*.75))) minmax(0,300px);grid-template-rows:auto max-content max-content max-content max-content auto;gap:4px 13px;align-content:start;justify-content:center}
@@ -421,7 +541,12 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
 /* Verkstadsproven: tre krokiga pussel på ordinarie sprintbräde. */
 #btn-workshop{width:min(100%,340px);margin-top:9px;min-height:48px;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;font-size:1rem}#btn-workshop span{color:#dcc1f6;font-size:.77rem}
 #scr-workshop h2{font-size:clamp(1.55rem,7vw,2.35rem);color:#fff3d9;text-align:center}#scr-workshop .sub{margin-bottom:8px}
-#work-list{width:min(100%,340px);display:grid;gap:7px}
+#work-list{width:min(100%,340px);display:grid;gap:9px}
+.work-group{display:grid;gap:6px;align-content:start;min-width:0}.work-group h3{font-size:.8rem;color:#d9c1f0;font-weight:800;margin:3px 0 0;letter-spacing:.025em}.work-group[data-group="chain"] button{background:#283c43!important;border:1px solid #9de4cb68;color:#f0fff9!important}
+#work-retry{margin:0 0 2px;min-height:44px}
+#chainboard .ch.is-void{background:#211731;color:#bfaacc66;border:1px dashed #ceb2ea25;box-shadow:none;opacity:1;cursor:default}
+#scr-chain.chain-work #ch-instructions{color:#ffebc4;font-weight:750}
+@media(max-height:480px) and (orientation:landscape){#scr-workshop{padding-top:7px}#work-list{width:min(100%,670px);grid-template-columns:1fr 1fr;gap:10px}#work-list button{min-height:44px;padding:5px 8px}#scr-workshop #work-home{min-height:44px;margin-top:5px;padding:6px 16px}}
 #work-list button{display:grid;grid-template-columns:1fr auto;gap:3px 7px;text-align:left;align-items:center;padding:9px 11px;width:100%;background:#382946;color:#faefff;min-height:55px}
 #work-list button strong{font-size:.96rem}#work-list button small{grid-row:2;grid-column:1;font-size:.72rem;color:#ded1ef;line-height:1.25}#work-list button b{grid-row:1/3;grid-column:2;color:#ffe09f;font-size:.77rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 #work-result{width:min(100%,340px);margin-bottom:4px;padding:9px 12px;text-align:center;color:#ffebc0;font-size:.9rem}
@@ -434,6 +559,24 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
 #scr-course h2{color:#fff4d6;text-align:center;font-size:clamp(1.55rem,7vw,2.25rem)}
 #course-card{max-width:340px;display:grid;gap:5px;text-align:center;border-color:#8cd8ed7c}
 #course-medal{font-size:1.35rem;color:#ffe6a1;font-weight:900}#course-description,#course-best{font-size:.87rem;color:var(--dim)}
+#scr-course{justify-content:flex-start;gap:8px}
+#scr-course .course-layout{display:grid;width:min(100%,390px);gap:8px;align-items:start;grid-template-columns:minmax(0,1fr)}
+#scr-course .course-intro{display:grid;justify-items:center;gap:6px;text-align:center}#scr-course .course-intro>*{margin:0}#scr-course .course-intro .sub{font-size:.81rem;line-height:1.3}
+#scr-course #course-card{width:100%;max-width:none;margin:0;align-content:start;padding:11px 12px;background:linear-gradient(150deg,#253849,#25203c 76%);gap:5px}
+#course-medal{font-variant-numeric:tabular-nums}#course-description,#course-best,#course-delta,#course-detail,#course-goal{font-size:.81rem;line-height:1.22}
+#course-delta{color:#d5ffef}#course-delta[data-kind="slower"],#course-goal{color:#ffe7ad}#course-detail{color:#d7eafb}
+#course-pips{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;width:100%;margin:1px 0}#course-pips i{border-radius:4px;border:1px dashed #8ab5cc9f;height:8px}#course-pips i.done{background:#a2ecd3;border:1px solid #a2ecd3}
+#course-pips[hidden],#course-medals[hidden]{display:none}
+#course-medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0;margin:0;width:100%;list-style:none}
+#course-medals li{display:grid;text-align:center;gap:2px;padding:4px 2px;line-height:1.14;background:#302844;border:1px solid #c8c6f047;border-radius:7px;color:#e2dcf8;font-size:.74rem}
+#course-medals li[aria-current="true"]{border-color:#f7d891;background:#4d4150;color:#ffecb9}#course-medals small{font-size:.66rem;font-weight:650}
+#course-medals li[aria-current="true"] b::before{content:"✓ ";color:#ffe6a1}
+#scr-course .course-actions{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}#scr-course .course-actions button{min-height:44px;width:100%;margin:0;padding:6px 4px;font-size:.86rem;line-height:1.15}
+@media(max-height:480px) and (orientation:landscape){
+ #scr-course{-webkit-text-size-adjust:100%;text-size-adjust:100%;padding-top:max(10px,env(safe-area-inset-top))}#scr-course .course-layout{width:min(100%,630px);grid-template-columns:minmax(0,195px) minmax(0,1fr);gap:7px 10px}
+ #scr-course h2{font-size:1.25rem}#scr-course .course-intro{grid-column:1;grid-row:1}#scr-course .course-intro .eyebrow{font-size:.68rem}#scr-course #course-card{grid-column:2;grid-row:1/3}
+ #scr-course .course-actions{grid-column:1;grid-row:2;grid-template-columns:minmax(0,1fr)}
+}
 #scr-hunt.course .legend{margin-top:4px}#scr-hunt.course .hu-normal{display:none}
 /* Ljudmix: separata, förval som är tysta och sparas lokalt. */
 #btn-audio{margin-top:8px;font-size:.9rem;padding:10px 14px;min-height:44px}
@@ -485,6 +628,24 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
  #home-train .practice-hub{margin:3px 0 1px}#home-train .home-challenge{margin-top:3px}
  #home-train h2{font-size:.94rem;margin-bottom:1px}
 }
+
+/* Keep the next turn action close to the heading, with match details beside it on a short screen. */
+.turn-flow .flow-title,.turn-flow .flow-actions,.turn-flow .flow-detail{width:min(100%,340px);min-width:0}
+.turn-flow .flow-title{text-align:center}.turn-flow .flow-title .sub{margin:0 auto;overflow-wrap:anywhere}
+.turn-flow .flow-score{font-weight:850;color:#ffe1a2;line-height:1.2;margin:.35rem 0 0}.flow-score:empty,#sh-copy-status:empty{display:none}
+.turn-flow .flow-actions,.turn-flow .flow-detail{display:grid;gap:7px;align-content:start}
+.turn-flow .flow-actions{margin:.65rem 0 .75rem}.turn-flow .flow-actions button{min-height:44px;max-width:none;margin:0;padding:8px 12px;font-size:.98rem}
+.turn-flow .flow-detail .panel,.turn-flow .flow-detail .share-preview,.turn-flow .flow-detail .footnote{width:100%;max-width:none;margin:0}
+.turn-flow .flow-detail .share-preview summary{min-height:44px}.turn-flow .flow-actions .footnote{margin:0;text-align:center}
+@media(max-height:510px) and (min-width:500px) and (orientation:landscape){
+ .turn-flow.active{display:grid;grid-template-columns:minmax(0,290px) minmax(0,345px);grid-template-rows:max-content 1fr;align-content:start;align-items:start;justify-content:center;column-gap:12px;row-gap:8px}
+ #scr-intro.turn-flow,#scr-result.turn-flow,#scr-wait.turn-flow,#scr-share.turn-flow{padding-top:max(10px,env(safe-area-inset-top))}
+ .turn-flow .flow-title,.turn-flow .flow-actions,.turn-flow .flow-detail{width:100%}
+ .turn-flow .flow-title{grid-column:1;grid-row:1;text-align:left}.turn-flow .flow-title .eyebrow{margin:0 0 3px;text-align:left}.turn-flow .flow-title :is(#in-title,#rs-title,#wt-title,#sh-title){text-align:left;font-size:clamp(1.25rem,4.2vw,1.9rem);margin:0 0 5px;line-height:1.08}
+ .turn-flow .flow-title .sub{text-align:left;font-size:.85rem;line-height:1.25}
+ .turn-flow .flow-actions{grid-column:1;grid-row:2;margin:0}.turn-flow .flow-actions .footnote{text-align:left}
+ .turn-flow .flow-detail{grid-column:2;grid-row:1/3}.turn-flow .flow-detail .panel{padding:9px 10px}.turn-flow .duel-ledger{margin-top:4px}
+}
 </style>
 </head>
 <body>
@@ -512,7 +673,7 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
     <button id="btn-pr-fi" class="sec"><strong>Gläntan</strong><small>Dra kedjor</small></button>
    </div>
    <button type="button" id="btn-daily" class="sec home-challenge"><strong>Dagens fyra</strong><b id="daily-best"></b></button>
-   <button type="button" id="btn-workshop" class="sec home-challenge">Verkstadsproven <span class="score" id="work-count">0/3 klara</span></button>
+   <button type="button" id="btn-workshop" class="sec home-challenge">Verkstadsproven <span class="score" id="work-count">0/6 klara</span></button>
    <button type="button" id="btn-course" class="sec home-challenge">Bildbanan <span class="score" id="course-homebest">Jaga din bästa tid</span></button>
   </section>
   <nav class="home-settings" aria-label="Spelmeny">
@@ -547,29 +708,30 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
  <button id="nm-back" class="big sec">Tillbaka</button>
 </section>
 
-<section id="scr-share" class="screen">
- <p class="eyebrow" id="sh-eyebrow">DIN TUR ATT SKICKA</p>
- <h2 id="sh-title">Meddela motståndaren</h2>
- <p class="sub" id="sh-sub"></p>
- <div class="panel" id="sh-steps" hidden><p><b>1</b><span id="sh-step-one"></span></p><p><b>2</b><span id="sh-step-two"></span></p></div>
- <button id="sh-share" class="big">Dela matchlänken</button>
- <button id="sh-copy" class="big sec">Kopiera matchlänken</button>
- <p id="sh-copy-status" class="footnote" role="status"></p>
- <details class="share-preview"><summary>Visa meddelandet</summary><div class="msgbox" id="sh-msg" aria-label="Meddelande att skicka"></div><label for="sh-link" id="sh-link-label" class="footnote">Bara länken</label><textarea id="sh-link" readonly spellcheck="false"></textarea></details>
- <button id="sh-done" class="big sec">Till matchen</button>
- <p class="footnote" id="sh-note">Ett tryck på Dela öppnar din vanliga meddelandeapp. Länken i meddelandet är hela matchen: den som har den kan se och spela den.</p>
+<section id="scr-share" class="screen turn-flow">
+ <header class="flow-title"><p class="eyebrow" id="sh-eyebrow">DIN TUR ATT SKICKA</p><h2 id="sh-title">Meddela motståndaren</h2><p class="sub" id="sh-sub"></p></header>
+ <div class="flow-actions">
+  <button id="sh-share" class="big">Dela matchlänken</button>
+  <button id="sh-copy" class="big sec">Kopiera matchlänken</button>
+  <p id="sh-copy-status" class="footnote" role="status"></p>
+  <button id="sh-done" class="big sec">Till matchen</button>
+ </div>
+ <div class="flow-detail">
+  <div class="panel" id="sh-steps" hidden><p><b>1</b><span id="sh-step-one"></span></p><p><b>2</b><span id="sh-step-two"></span></p></div>
+  <details class="share-preview"><summary>Visa meddelandet</summary><div class="msgbox" id="sh-msg" aria-label="Meddelande att skicka"></div><label for="sh-link" id="sh-link-label" class="footnote">Bara länken</label><textarea id="sh-link" readonly spellcheck="false"></textarea></details>
+  <p class="footnote" id="sh-note"></p>
+ </div>
 </section>
 
-<section id="scr-intro" class="screen">
- <p class="eyebrow" id="in-round">GREN 1 AV 3</p>
- <h2 id="in-title">Gelésprinten</h2>
- <p class="sub" id="in-sub"></p>
- <div class="panel help-card" id="in-help" style="max-width:340px"></div>
- <div class="panel" id="in-standing" style="max-width:340px"></div>
- <button id="in-play" class="big">Spela ▶</button>
- <button id="in-share" class="big sec" style="display:none">Skicka länken först</button>
+<section id="scr-intro" class="screen turn-flow">
+ <header class="flow-title"><p class="eyebrow" id="in-round">GREN 1 AV 3</p><h2 id="in-title">Gelésprinten</h2><p class="sub" id="in-sub"></p></header>
+ <div class="flow-actions">
+  <button id="in-play" class="big">Spela ▶</button>
+  <button id="in-share" class="big sec" style="display:none">Skicka länken först</button>
+  <p class="footnote" id="in-note">Klockan startar först när rundan börjar.</p>
+ </div>
+ <div class="flow-detail"><div class="panel help-card" id="in-help"></div><div class="panel" id="in-standing"></div></div>
  <div class="tip" id="tip" role="status"></div>
- <p class="footnote">Läs i lugn och ro. Klockan startar när du trycker på Spela.</p>
 </section>
 
 <section id="scr-sprint" class="screen">
@@ -615,46 +777,55 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
  <div class="chain-hud"><span id="ch-hint">Dra från figuren · minst 3 i samma färg</span><span id="ch-charge"></span></div>
  <div id="guide-fi" class="guide-dock"></div>
  <div id="chainboard" aria-label="Gelégläntan"></div>
- <div class="chain-preview" id="ch-preview" aria-live="polite"></div>
- <div class="sprintrow" style="max-width:420px"><p>Dra och släpp på brädet. Släpp utanför för att avbryta, eller tryck rutorna i ordning.</p><button class="sec" id="ch-undo" disabled>Backa</button><button id="ch-confirm" disabled>Spela kedjan</button></div>
+ <div class="chain-preview" id="ch-preview" role="status" aria-atomic="true"><strong id="ch-preview-main"></strong> <span id="ch-preview-path"></span> <span id="ch-preview-bonus"></span></div>
+ <div class="sprintrow" style="max-width:420px"><p id="ch-instructions">Dra eller tryck rutorna. Släpp utanför för att avbryta.</p><button class="sec" id="ch-undo" disabled>Backa</button><button id="ch-confirm" disabled>Spela kedjan</button></div>
 </section>
 
-<section id="scr-result" class="screen">
- <p class="eyebrow" id="rs-eyebrow">GREN KLAR</p>
- <h2 id="rs-title">Bra spelat!</h2>
- <div class="panel" id="rs-body" style="max-width:340px"></div>
- <button id="rs-next" class="big">Nästa ➜</button>
+<section id="scr-result" class="screen turn-flow">
+ <header class="flow-title"><p class="eyebrow" id="rs-eyebrow">GREN KLAR</p><h2 id="rs-title">Bra spelat!</h2><p id="rs-summary" class="flow-score"></p></header>
+ <div class="flow-actions"><button id="rs-next" class="big">Nästa ➜</button></div>
+ <div class="flow-detail"><div class="panel" id="rs-body"></div></div>
 </section>
 
-<section id="scr-wait" class="screen">
- <p class="eyebrow">VÄNTAR PÅ MOTSTÅNDAREN</p>
- <h2 id="wt-title">Dra ett ben åt dig</h2>
- <p class="sub" id="wt-sub"></p>
- <div class="panel" id="wt-standing" style="max-width:340px"></div>
- <button id="wt-sync" class="big" style="display:none">Uppdatera läget</button>
- <button id="wt-push" class="big warn" style="display:none">Skicka ditt drag igen</button>
- <button id="wt-reshare" class="big">Skicka en påminnelse</button>
- <button id="wt-practice" class="big sec">Öva under väntan</button>
- <button id="wt-home" class="big sec">Till startsidan</button>
- <p class="footnote" id="wt-note">När motståndaren skickar tillbaka länken öppnar du den för att fortsätta. Spelet visar alltid vems tur det är här.</p>
+<section id="scr-wait" class="screen turn-flow">
+ <header class="flow-title"><p class="eyebrow">MATCHLÄGET</p><h2 id="wt-title">Väntar på motståndaren</h2><p class="sub" id="wt-sub"></p></header>
+ <div class="flow-actions">
+  <button id="wt-sync" class="big" style="display:none">Uppdatera läget</button>
+  <button id="wt-push" class="big warn" style="display:none">Skicka ditt drag igen</button>
+  <button id="wt-reshare" class="big">Dela senaste länken igen</button>
+  <button id="wt-practice" class="big sec">Öva under väntan</button>
+  <button id="wt-home" class="big sec">Till startsidan</button>
+ </div>
+ <div class="flow-detail"><div class="panel" id="wt-standing"></div><p class="footnote" id="wt-note"></p></div>
 </section>
 
 <section id="scr-end" class="screen">
- <p class="eyebrow">MATCHEN ÄR AVGJORD</p>
- <h1 id="end-title">Resultat</h1>
- <div class="center result-mark" id="end-mark" aria-hidden="true">✦</div>
- <div class="panel" id="end-body" style="max-width:340px"></div>
- <div class="panel" id="end-rewards" style="max-width:340px;margin-top:8px"></div>
- <button id="end-replay" class="big sec" hidden>Se finalens drag</button>
- <button id="end-share" class="big">Dela slutresultatet</button>
- <button id="end-rematch" class="big sec">Revansch (ny match)</button>
- <div class="panel" id="end-rival"></div>
- <button id="end-home" class="big sec">Till startsidan</button>
+ <div class="end-layout">
+  <header class="end-head"><p class="eyebrow">MATCHEN ÄR AVGJORD</p><h1 id="end-title">Resultat</h1>
+   <div class="center result-mark" id="end-mark" aria-hidden="true">✦</div>
+   <div id="end-decision" class="match-decision"></div>
+  </header>
+  <div class="end-actions" role="group" aria-label="Efter matchen">
+   <button id="end-share" class="big">Dela slutresultatet</button>
+   <button id="end-replay" class="big sec" hidden>Se finalens drag</button>
+   <button id="end-rematch" class="big sec">Spela revansch</button>
+   <button id="end-home" class="big sec">Till startsidan</button>
+  </div>
+  <div class="end-detail">
+   <div class="panel" id="end-body"></div>
+   <div class="panel" id="end-rewards"></div>
+   <div class="panel" id="end-rival"></div>
+  </div>
+ </div>
 </section>
 
 <section id="scr-replay" class="screen">
  <p class="eyebrow">MATCHEN I EFTERHAND</p>
- <h2>Finalens drag</h2>
+ <div class="replay-title"><h2>Finalens drag</h2><button type="button" id="rp-back" class="sec">← Resultatet</button></div>
+ <nav id="rp-jumps" aria-label="Gå till ett finaldrag">
+  <div id="rp-jump-buttons"></div>
+  <label id="rp-jump-long" hidden><span>Visa drag</span><select id="rp-jump-select"></select></label>
+ </nav>
  <div class="replay-shell">
   <div id="replay-board" class="replay-board" aria-hidden="true"></div>
   <div class="replay-side">
@@ -668,7 +839,6 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
    </div>
   </div>
  </div>
- <button type="button" id="rp-back" class="big sec">Till resultatet</button>
 </section>
 
 <section id="scr-audio" class="screen">
@@ -689,31 +859,43 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
 </section>
 
 <section id="scr-course" class="screen">
- <p class="eyebrow">SLUKARJAKTENS TIDSBANA</p>
- <h2 id="course-title">Bildbanan</h2>
- <p class="sub">Samma bana varje försök. Sluka alla 12 på 25 sekunder. Börja med de minsta.</p>
- <div class="panel" id="course-card"><span id="course-medal"></span><span id="course-description"></span><span id="course-best"></span></div>
- <button type="button" id="course-play" class="big">Spela bildbanan</button>
- <button type="button" id="course-exit" class="big sec">Till startsidan</button>
+ <div class="course-layout">
+  <div class="course-intro"><p class="eyebrow">SLUKARJAKTENS TIDSBANA</p><h2 id="course-title">Bildbanan</h2>
+  <p class="sub" id="course-rules">Samma bana varje försök. Sluka alla 12 på 25 sekunder. Börja med de minsta.</p></div>
+  <div class="panel" id="course-card">
+   <strong id="course-medal"></strong><div id="course-pips" aria-hidden="true" hidden></div><span id="course-description"></span>
+   <span id="course-detail" hidden></span><span id="course-best" hidden></span><span id="course-delta" hidden></span><span id="course-goal" hidden></span>
+   <ul id="course-medals" aria-label="Medaljgränser" hidden></ul>
+  </div>
+  <div class="course-actions"><button type="button" id="course-play" class="big">Spela bildbanan</button><button type="button" id="course-exit" class="big sec">Till startsidan</button></div>
+ </div>
 </section>
 
 <section id="scr-workshop" class="screen">
- <p class="eyebrow">GELÉSPRINTENS TANKENÖTTER</p>
+ <p class="eyebrow">TANKENÖTTER UTAN KLOCKA</p>
  <h2>Verkstadsproven</h2>
- <p class="sub">Ingen klocka. Du får bara bitarna som ligger framme.</p>
+ <p class="sub">Lös pussel i Sprinten och Gläntan. Ingen klocka, inga matchpoäng.</p>
  <div id="work-result" class="panel" role="status" hidden></div>
- <div id="work-list"></div>
  <button type="button" id="work-retry" class="big" hidden>Försök igen</button>
+ <div id="work-list"></div>
  <button type="button" id="work-home" class="big sec">Till startsidan</button>
 </section>
 
 <section id="scr-daily" class="screen">
- <p class="eyebrow" id="daily-date">DAGENS FYRA</p>
- <h2 id="daily-title">Fyra drag klara</h2>
- <div class="daily-score"><strong id="daily-total"></strong><small id="daily-record"></small></div>
- <div class="panel" id="daily-parts" aria-label="Poäng per drag"></div>
- <button class="big" id="daily-retry" type="button">Försök igen</button>
- <button class="big sec" id="daily-home" type="button">Till startsidan</button>
+ <div class="daily-result">
+  <div class="daily-overview">
+   <p class="eyebrow" id="daily-date">DAGENS FYRA</p>
+   <h2 id="daily-title">Fyra drag klara</h2>
+   <div class="daily-score"><strong id="daily-total"></strong><small id="daily-record"></small><small id="daily-compare" hidden></small></div>
+  </div>
+  <section class="daily-drill" aria-label="Poäng per drag">
+   <div id="daily-parts" role="group" aria-label="Välj ett drag för att se hur poängen räknades"></div>
+   <div id="daily-detail" class="panel" role="status" aria-atomic="true">
+    <h3 id="daily-step"></h3><p id="daily-why"></p><p id="daily-charge" hidden></p>
+   </div>
+  </section>
+  <div class="daily-actions"><button class="big" id="daily-retry" type="button">Försök igen</button><button class="big sec" id="daily-home" type="button">Till startsidan</button></div>
+ </div>
 </section>
 
 <section id="scr-notice" class="screen">
@@ -746,13 +928,14 @@ input[type=text]:focus{outline:3px solid var(--violet);outline-offset:1px}
  <button id="hp-home" class="big sec">Till startsidan</button>
 </section>
 
-<div id="ovl-pause" class="ovl" role="dialog" aria-modal="true" aria-label="Spelet är pausat">
- <h2>Pausat</h2>
- <p class="sub" id="ovl-note">Klockan står still.</p>
- <p class="footnote" id="ovl-rule"></p>
- <button id="ovl-resume" class="big">Fortsätt ▶</button>
- <button id="ovl-home" class="big sec">Till startsidan</button>
- <button class="sec sound-btn" type="button" aria-pressed="false">Ljud: av</button>
+<div id="ovl-pause" class="ovl" role="dialog" aria-modal="true" aria-labelledby="ovl-title" aria-describedby="ovl-note ovl-keep">
+ <div id="ovl-card">
+  <div class="pause-context"><p id="ovl-mode"></p><h2 id="ovl-title">Pausat</h2>
+  <p class="sub" id="ovl-note">Klockan står still.</p><p id="ovl-keep"></p><p class="footnote" id="ovl-rule"></p></div>
+  <div id="ovl-main"><button id="ovl-resume" class="big">Fortsätt ▶</button><button id="ovl-home" class="big sec">Till startsidan</button></div>
+  <div id="ovl-confirm" hidden><button id="ovl-stay" class="big">Stanna i pausen</button><button id="ovl-discard" class="big" type="button">Avsluta försöket</button></div>
+  <button class="sec sound-btn" type="button" aria-pressed="false">Ljud: av</button>
+ </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div id="hint" role="status"></div>
@@ -1053,7 +1236,7 @@ const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
 let reducedMotion=motionQuery.matches;
 motionQuery.addEventListener?.('change',e=>{
  reducedMotion=e.matches;if(!reducedMotion)return;
- sdrag?.ghost?.remove();$('#chainboard').querySelectorAll('.avatarpulse,.landpulse').forEach(n=>n.classList.remove('avatarpulse','landpulse'));
+ sdrag?.ghost?.remove();$('#board').querySelectorAll('.cell.flash,.cell.placed').forEach(n=>{if(n.classList.contains('flash'))n.classList.add('still-pop');n.classList.remove('flash','placed');});$('#board').querySelectorAll('.floater').forEach(n=>n.remove());$('#chainboard').querySelectorAll('.avatarpulse,.landpulse').forEach(n=>n.classList.remove('avatarpulse','landpulse'));
  Hunt.effects=[];Chain.finishFlight?.();
 });
 let soundOn=false,musicOn=false,fxVolume=100,musicVolume=35,audio=null,soundBus=null,musicBus=null;const activeTones=new Set();
@@ -1186,23 +1369,43 @@ function toast(msg,ms=1600,kind='good'){
 }
 function fb(id,msg,kind){const t=$('#'+id);t.textContent=msg;t.classList.add('on');t.dataset.kind=kind||'good';clearTimeout(t._h);}
 let pauseFocus=null;
+function pauseKind(){
+ const s=$('.screen.active'),sp=s?.id==='scr-sprint',hu=s?.id==='scr-hunt',timed=sp?Sprint:hu?Hunt:null;
+ if(!timed)return {timed,sp,hu,kind:'none',label:'Spelet'};
+ if(Guide.active)return {timed,sp,hu,kind:'guide',label:'Geléskolan'};
+ if(sp&&Sprint.workshop)return {timed,sp,hu,kind:'practice',label:'Verkstadsproven'};
+ if(hu&&Hunt.course)return {timed,sp,hu,kind:'practice',label:'Bildbanan'};
+ return {timed,sp,hu,kind:timed.practice?'practice':'match',label:sp?'Gelésprinten':'Slukarjakten'};
+}
+function pauseRepaint(confirm=false){
+ const {timed,sp,hu,kind,label}=pauseKind(),main=$('#ovl-main'),actions=$('#ovl-confirm'),status=$('#ovl-keep');
+ main.hidden=confirm;actions.hidden=!confirm;$('#ovl-title').textContent=confirm?'Avsluta försöket?':'Pausat';$('#ovl-mode').textContent=label;
+ $('#ovl-note').textContent=Guide.active||sp&&Sprint.workshop?'Övningen väntar på dig.':timed?.ticker?'Klockan står still · '+fmtTime(timed.ticker.left())+' s kvar.':'Klockan står still.';
+ $('#ovl-rule').textContent=confirm?'':sp?'Tre geléer med samma färg i rak linje ger poäng. Spelbrickorna faller inte.':hu?'Styr hålet till en liten gelé. När hålet växer får större geléer plats.':'';
+ const home=$('#ovl-home');home.textContent=kind==='guide'?'Lämna guiden':'Till startsidan';status.dataset.kind=kind==='practice'?'warn':'info';
+ if(kind==='match'){
+  let saved=false;try{const old=JSON.parse(localStorage.getItem(LSK));saved=!!LS?.mid&&old?.match?.m===LS.match?.m&&JSON.stringify(old?.mid)===JSON.stringify(LS.mid);}catch(_){}
+  status.textContent=saved?'Din pausade tur är sparad på den här enheten.':'Din tur finns kvar så länge sidan är öppen.';
+ }else if(kind==='practice')status.textContent=confirm?'Det här försöket sparas inte. Tidigare rekord ligger kvar.':'Du kan fortsätta här. Om du lämnar sparas inte försöket.';
+ else status.textContent=kind==='guide'?'Guiden påverkar inte dina matchpoäng.':'';
+}
 function showPause(paused){
  const o=$('#ovl-pause'),s=$('.screen.active'),was=o.classList.contains('active');
  if(paused&&!was)pauseFocus=document.activeElement;
  o.classList.toggle('active',paused);if(s)s.inert=paused;Music.sync();
- if(paused){const timed=s?.id==='scr-sprint'?Sprint:s?.id==='scr-hunt'?Hunt:null;$('#ovl-note').textContent=Guide.active||s?.id==='scr-sprint'&&Sprint.workshop?'Övningen väntar på dig.':timed?.ticker?'Klockan står still · '+fmtTime(timed.ticker.left())+' s kvar.':'Klockan står still.';$('#ovl-rule').textContent=s?.id==='scr-sprint'?'Tre geléer med samma färg i rak linje ger poäng. Spelbrickorna faller inte.':s?.id==='scr-hunt'?'Styr hålet till en liten gelé. När hålet växer får större geléer plats.':'';$('#ovl-resume').focus({preventScroll:true});}
+ if(paused){if(!was||$('#ovl-confirm').hidden){pauseRepaint();$('#ovl-resume').focus({preventScroll:true});}}
  else if(was){if(s?.contains(pauseFocus))pauseFocus.focus({preventScroll:true});pauseFocus=null;}
 }
 $('#ovl-pause').addEventListener('keydown',e=>{
- if(e.key==='Escape'){e.preventDefault();$('#ovl-resume').click();return;}
+ if(e.key==='Escape'){e.preventDefault();$('#ovl-confirm').hidden?$('#ovl-resume').click():$('#ovl-stay').click();return;}
  if(e.key!=='Tab')return;
- const a=[...e.currentTarget.querySelectorAll('button:not([disabled])')],start=a[0],end=a.at(-1);
+ const a=[...e.currentTarget.querySelectorAll('button:not([disabled])')].filter(b=>!b.closest('[hidden]')),start=a[0],end=a.at(-1);
  if(e.shiftKey&&document.activeElement===start){e.preventDefault();end.focus();}
  else if(!e.shiftKey&&document.activeElement===end){e.preventDefault();start.focus();}
 });
 function fmtTime(ms){return Math.max(0,Math.ceil(ms/1000));}
 function resetClock(id){
- const t=$('#'+id+'-time');delete t.dataset.low;delete t.dataset.gainUntil;$('#'+id+'-clock-live').textContent='';
+ const t=$('#'+id+'-time');delete t.dataset.low;delete t.dataset.gainUntil;delete t.dataset.gainSeconds;$('#'+id+'-clock-live').textContent='';
 }
 function timerLabel(id,ms){
  const t=$('#'+id+'-time'),screen=t.closest('.screen'),value=t.querySelector('.clock-value'),tag=t.querySelector('.clock-tag');
@@ -1210,7 +1413,7 @@ function timerLabel(id,ms){
  const free=id==='sp'?(Guide.is('sp')||!!Sprint.workshop):Guide.is('hu');
  const low=!free&&v<=5&&v>0,wasLow=t.dataset.low==='true';
  const gain=!free&&Number(t.dataset.gainUntil)>performance.now()&&!low&&v>0;
- const text=free?'Ingen tid':v+' s',label=gain?'+5 sekunder':low?'Snart slut':v===0?'Tiden är ute':'Tid kvar';
+ const text=free?'Ingen tid':v+' s',label=gain?'+'+(Number(t.dataset.gainSeconds)||GV.SCORING.hunt.goldSec)+' sekunder':low?'Snart slut':v===0?'Tiden är ute':'Tid kvar';
  if(value.textContent!==text){value.textContent=text;if(!free&&v>=1&&v<=3)sfx('clock');}
  if(tag.textContent!==label)tag.textContent=label;
  const put=(key,bool)=>{const next=String(bool);if(t.dataset[key]!==next)t.dataset[key]=next;};
@@ -1368,6 +1571,17 @@ function receiptView(kind,book,total){
  '<dt class="receipt-total">Totalt</dt><dd class="receipt-total">'+p(total)+'</dd></dl>':'<p>Inga poäng i den här rundan.</p>')+
  (unknown?'<p>Alla poäng räknas. Den äldre sparningen kan sakna detaljer.</p>':'')+'</details>';
 }
+function sprintAward(result,refreshed){
+ const box=$('#sp-feedback'),line=document.createElement('div');line.className='sp-award';
+ const add=(text,kind,main=false)=>{const tag=document.createElement(main?'strong':'span');tag.textContent=text;if(kind)tag.className='sp-award-'+kind;if(line.childElementCount)line.append(' ');line.append(tag);};
+ add('+'+result.total.toLocaleString('sv-SE')+' p','',true);
+ if(result.charge)add('Dubbelpop','double');
+ if(result.jackpot)add('Jackpott +'+GV.SCORING.sprint.jackpot,'gold');
+ if(result.boosted)add('×1,5 använd','spent');
+ if(result.charge)add('Ny laddning','ready');
+ if(refreshed)add('Nytt bräde','reset');
+ box.dataset.kind=result.jackpot?'gold':result.charge?'double':'good';box.classList.add('on');box.replaceChildren(line);
+}
 const Sprint={
  p:0,practice:false,board:null,hand:null,sel:-1,pops:0,ticker:null,running:false,
  charged:false,jackpotUsed:false,glue:0,hover:null,flash:null,
@@ -1416,23 +1630,25 @@ const Sprint={
   this.placed=new Set(cells.map(([dr,dc])=>(r+dr)*6+c+dc));
   cells.forEach(([dr,dc])=>this.board[r+dr][c+dc]=h.color);
   h.used=true;this.sel=-1;
-  const popped=this.popMatches();let earned=0;this.popColor=COLORS[h.color].css;
+  const popped=this.popMatches();let earned=0,award=null,refreshed=false;this.popColor=COLORS[h.color].css;
   if(popped.runs.length){
-   const {total,boosted,mask,jackpot,charge,glue,parts}=this.scorePop(popped);earned=total;receiptAdd(this.runReceipt,parts);
+   award=this.scorePop(popped);const {total,mask,jackpot,charge,glue,parts}=award;earned=total;receiptAdd(this.runReceipt,parts);
    this.colorsPopped=mask;this.glue=glue;
    if(jackpot){this.jackpotUsed=true;sfx('jackpot');}
    this.charged=charge;
    this.pops+=popped.runs.length;this.rowsTotal+=popped.runs.length;this.score+=total;
-   this.flash=popped.cells;this.popStyle=jackpot?'jackpot':charge?'double':'single';sfx(charge?'double':'pop');if(charge&&!jackpot)sfx('charge');
-   fb('sp-feedback','+'+total+' p'+(boosted?' · ×1,5 använd':'')+(charge?' · ny laddning':'')+(jackpot?' · jackpott +'+GV.SCORING.sprint.jackpot:''),jackpot?'gold':charge?'double':'good');
+   this.flash=popped.cells;this.popLines=popped.lines;this.popStyle=jackpot?'jackpot':charge?'double':'single';sfx(charge?'double':'pop');if(charge&&!jackpot)sfx('charge');
+
   }
   if(!earned)sfx('place');
   if(this.workshop){
+   if(award)sprintAward(award,false);
    this.render();if(this.hand.every(x=>x.used)||!this.anyFits()){Workshop.finish(this.workshop,this.score,this.rowsTotal);return;}
    return;
   }
   if(this.hand.every(x=>x.used)&&!Guide.is('sp'))this.deal();
-  if(!Guide.is('sp')&&!this.anyFits()){this.board=Array.from({length:6},()=>Array(6).fill(-1));fb('sp-feedback','Nytt bräde — ger inga poäng','error');}
+  if(!Guide.is('sp')&&!this.anyFits()){this.board=Array.from({length:6},()=>Array(6).fill(-1));this.flash=null;this.popLines=null;refreshed=true;if(!award)fb('sp-feedback','Nytt bräde · 0 p','error');}
+  if(award)sprintAward(award,refreshed);
   this.render();if(earned){
    const hit=[...popped.cells];const col=hit.reduce((n,k)=>n+k%6,0)/hit.length,row=hit.reduce((n,k)=>n+Math.floor(k/6),0)/hit.length;
    floatText('#board','+'+earned+' p',(col+.5)/6,(row+.5)/6);
@@ -1440,12 +1656,12 @@ const Sprint={
   this.snapshot();if(!this.practice)lsSave();Guide.spPlaced(placedIndex);
  },
  popMatches(board=this.board,consume=true){
-  const runs=[];const poppedCells=[];const allColors=new Set();
-  for(let r=0;r<6;r++){let run=[0];for(let c=1;c<=6;c++){const v=c<6?board[r][c]:-2;if(v>=0&&v===board[r][run[0]])run.push(c);else{if(run.length>=3&&board[r][run[0]]>=0){runs.push(run.length);run.forEach(cc=>{poppedCells.push([r,cc]);allColors.add(board[r][run[0]]);});}run=[c];}}}
-  for(let c=0;c<6;c++){let run=[0];for(let r=1;r<=6;r++){const v=r<6?board[r][c]:-2;if(v>=0&&v===board[run[0]][c])run.push(r);else{if(run.length>=3&&board[run[0]][c]>=0){runs.push(run.length);run.forEach(rr=>{poppedCells.push([rr,c]);allColors.add(board[run[0]][c]);});}run=[r];}}}
+  const runs=[],lines=[];const poppedCells=[];const allColors=new Set();
+  for(let r=0;r<6;r++){let run=[0];for(let c=1;c<=6;c++){const v=c<6?board[r][c]:-2;if(v>=0&&v===board[r][run[0]])run.push(c);else{if(run.length>=3&&board[r][run[0]]>=0){runs.push(run.length);lines.push({axis:'row',cells:run.map(cc=>r*6+cc)});run.forEach(cc=>{poppedCells.push([r,cc]);allColors.add(board[r][run[0]]);});}run=[c];}}}
+  for(let c=0;c<6;c++){let run=[0];for(let r=1;r<=6;r++){const v=r<6?board[r][c]:-2;if(v>=0&&v===board[run[0]][c])run.push(r);else{if(run.length>=3&&board[run[0]][c]>=0){runs.push(run.length);lines.push({axis:'col',cells:run.map(rr=>rr*6+c)});run.forEach(rr=>{poppedCells.push([rr,c]);allColors.add(board[run[0]][c]);});}run=[r];}}}
   const key=new Set(poppedCells.map(([r,c])=>r*6+c));
   if(consume)key.forEach(k=>{board[Math.floor(k/6)][k%6]=-1;});
-  return {runs,cells:key,allColors};
+  return {runs,cells:key,allColors,lines};
  },
  scorePop(popped){
   const S=GV.SCORING.sprint;
@@ -1461,7 +1677,7 @@ const Sprint={
   this.running=false;this.ticker?.pause();clearSprintDrag();resetFb('sp');sfx('end');
   if(this.practice){
    $('#rs-eyebrow').textContent='ÖVNING KLAR';
-   $('#rs-title').textContent='Sprintövning: '+this.score+' p';
+   $('#rs-title').textContent='Sprintövning: '+this.score+' p';$('#rs-summary').textContent='';
    $('#rs-body').innerHTML='<div class="stat"><span>Poäng</span><span>'+this.score+'</span></div><div class="stat"><span>Rader</span><span>'+this.rowsTotal+'</span></div>'+receiptView('sprint',this.runReceipt,this.score)+'<p class="sub" style="margin-top:8px">Övningspoäng sparas inte i matchen.</p>';
    $('#rs-next').textContent='Till startsidan';
    show('#scr-result');
@@ -1472,7 +1688,7 @@ const Sprint={
   addXP('sp',10);
   afterCommit({
    eyebrow:'GREN 1 KLAR',
-   title:'Sprint klar, '+(LS.names.me||'du')+'!',
+   title:'Sprint klar, '+(LS.names.me||'du')+'!',score:this.score,
    body:'<div class="stat"><span>Poäng</span><span>'+this.score+'</span></div>'+
         '<div class="stat"><span>Poppade rader</span><span>'+this.rowsTotal+'</span></div>'+
         '<div class="stat"><span>Klister till motståndarens jakt</span><span>'+(this.glue||'inga')+'</span></div>'+receiptView('sprint',this.runReceipt,this.score)
@@ -1482,18 +1698,30 @@ const Sprint={
  resume(){showPause(false);if(this.running&&!this.workshop)this.ticker.resume();},
  snapshot(){if(this.practice)return;LS.mid={mode:'sprint',runReceipt:this.runReceipt,board:this.board,hand:this.hand,sel:this.sel,pops:this.pops,score:this.score,charged:this.charged,jackpotUsed:this.jackpotUsed,colorsPopped:this.colorsPopped||0,glue:this.glue,rowsTotal:this.rowsTotal,rng:this.rng,att:this.att,timeLeft:this.ticker?this.ticker.left():GV.SCORING.sprint.ms};},
  render(){
-  const b=$('#board');this.previewKey='';this.previewCells=[];b.innerHTML='';
+  const b=$('#board');clearTimeout(this.visualTimer);this.previewKey='';this.previewCells=[];b.innerHTML='';
+  const rails=new Map(),marks=[];
+  for(const {axis,cells} of this.popLines||[])for(const [i,k] of cells.entries()){
+   if(!rails.has(k))rails.set(k,{axis:[],ends:[]});const tile=rails.get(k);tile.axis.push(axis);
+   if(i===0)tile.ends.push(axis==='row'?'left':'top');if(i===cells.length-1)tile.ends.push(axis==='row'?'right':'bottom');
+  }
   for(let r=0;r<6;r++)for(let c=0;c<6;c++){
    const d=document.createElement('button');d.type='button';d.className='cell';d.dataset.cell=r*6+c;const v=this.board[r][c];d.setAttribute('aria-label','Rad '+(r+1)+', ruta '+(c+1)+(v<0?'':', '+COLORS[v].name));
    if(v>=0){d.classList.add('filled');d.style.background=COLORS[v].css;d.textContent=COLORS[v].sym;}
    d.addEventListener('click',e=>{const keyed=e.detail===0,was=this.score;this.tapCell(r,c);if(keyed&&d.isConnected===false&&this.running&&!Guide.paused&&this.score>=was)$('#board').children[r*6+c].focus({preventScroll:true});});
    d.addEventListener('pointerenter',()=>{this.hover=r*6+c;this.preview();});
    d.addEventListener('focus',()=>{this.hover=r*6+c;this.preview();});
-   if(!reducedMotion&&this.placed?.has(r*6+c)&&v>=0)d.classList.add('placed');
-   if(!reducedMotion&&this.flash?.has(r*6+c)){d.style.setProperty('--pop',this.popColor);d.classList.add('flash');d.dataset.pop=this.popStyle||'single';d.addEventListener('animationend',()=>d.classList.remove('flash'),{once:true});}
+   if(this.placed?.has(r*6+c)&&v>=0){
+    if(!reducedMotion)d.classList.add('placed');const mark=document.createElement('i');mark.className='sp-land-mark';mark.setAttribute('aria-hidden','true');d.append(mark);marks.push(mark);
+   }
+   if(this.flash?.has(r*6+c)){d.dataset.pop=this.popStyle||'single';
+    const sketch=rails.get(r*6+c);if(sketch){const mark=document.createElement('i');mark.className='sp-rail';mark.dataset.axis=sketch.axis.join(' ');mark.dataset.ends=sketch.ends.join(' ');mark.setAttribute('aria-hidden','true');d.append(mark);marks.push(mark);}
+    if(reducedMotion)d.classList.add('still-pop');
+    else{d.style.setProperty('--pop',this.popColor);d.classList.add('flash');d.addEventListener('animationend',()=>d.classList.remove('flash'),{once:true});}
+   }
    b.appendChild(d);
   }
-  this.flash=null;this.placed=null;this.renderHand();this.preview();
+  if(marks.length)this.visualTimer=setTimeout(()=>{for(const mark of marks){mark.parentElement?.classList.remove('still-pop','placed','flash');mark.remove();}},720);
+  this.flash=null;this.popLines=null;this.placed=null;this.renderHand();this.preview();
   $('#sp-pts').textContent=this.score+' p'+(this.charged?' · ×1,5':'');
   $('#scr-sprint').classList.toggle('charged',this.charged);
   const slots=$('#kl-slots');slots.innerHTML='';
@@ -1619,7 +1847,7 @@ const Hunt={
   this.p=p;this.practice=!!opts?.practice;this.course=!!opts?.course;
   $('#scr-hunt').classList.toggle('course',this.course);
   const resume=opts?.resume;
-  show('#scr-hunt');resetFb('hu');this.effects=[];this.growAt=-Infinity;this.field=null;
+  show('#scr-hunt');resetFb('hu');this.effects=[];this.growAt=-Infinity;this.field=null;this.cues={};this.cueKey='';$('#arena').classList.remove('hu-frozen');
   if(resume){Object.assign(this,resume);}
   else{
    const seed=this.practice?(Math.random()*4294967296)>>>0:GV.roundSeed(LS.match.s,'hunt',opts.r,opts.att);
@@ -1733,12 +1961,14 @@ const Hunt={
   for(const {j,t} of hits){if(now<this.freezeUntil)break;const i=this.jellies.indexOf(j);if(i<0)continue;const contact={x:lastX+vx*t,y:lastY+vy*t};
     if(j.type==='k'){changed=true;this.jellies.splice(i,1);this.target=null;
      const left=Math.max(0,GV.SCORING.hunt.freezeMs-this.freezeUsed);
-     if(left>0){this.hole=contact;this.freezeUsed+=left;this.freezeUntil=now+left;fb('hu-feedback','Märkt klister — hålet bromsar kort','ice');sfx('ice');}
+     if(left>0){this.hole=contact;this.freezeUsed+=left;this.freezeUntil=now+left;sfx('ice');}
      this.spark(j,'#a9ddff',now,contact);}
     else if(j.type==='g'){changed=true;this.jellies.splice(i,1);
      if(this.golds<GV.SCORING.hunt.goldMax){this.golds++;
-      if(Guide.is('hu'))fb('hu-feedback','Guld hittat!','gold');
-      else{this.ticker.add(GV.SCORING.hunt.goldSec*1000,GV.SCORING.hunt.maxMs);$('#hu-time').dataset.gainUntil=String(now+1650);timerLabel('hu',this.ticker.left());fb('hu-feedback','Guld! +'+GV.SCORING.hunt.goldSec+' sekunder','gold');}
+      if(Guide.is('hu'))this.cues.gold={at:now,secs:0};
+      else{const before=this.ticker.left(),after=this.ticker.add(GV.SCORING.hunt.goldSec*1000,GV.SCORING.hunt.maxMs);
+       const old=this.cues.gold,secs=Math.max(0,Math.round((after-before)/1000));this.cues.gold={at:now,secs:secs+((old&&now-old.at<150)?old.secs:0)};
+       $('#hu-time').dataset.gainUntil=String(now+1650);$('#hu-time').dataset.gainSeconds=String(this.cues.gold.secs);timerLabel('hu',this.ticker.left());}
       sfx('gold');}
      this.spark(j,'#ffd777',now,contact);}
     else if(j.size<=this.level){changed=true;this.jellies.splice(i,1);
@@ -1758,10 +1988,12 @@ const Hunt={
      const parts=[0,0,0,tile?S.tile:0,fullImage?S.full:0,total-pts];parts[j.size]=S.pts[j.size];
      receiptAdd(this.runReceipt,parts);this.score+=total;const pulse=this.effects.at(-1);if(pulse&&pulse.t===now){pulse.gain=total;pulse.fullImage=fullImage;}
      this.growth++;const grew=this.growth%3===0&&this.level<2;if(grew){this.level++;this.growAt=now;sfx('grow');}
-     fb('hu-feedback',(fullImage?'Hel bild! · ':'')+'+'+total+' p'+(boosted?' · ×1,5 använd':'')+(grew?' · hålet växte':'')+(this.charged?' · ny laddning':''),fullImage?'gold':'good');
+     const old=this.cues.gain;this.cues.gain={at:now,pts:total+(old&&now-old.at<=120?old.pts:0)};
+     if(fullImage)this.cues.picture=now;if(grew)this.cues.grow=now;if(boosted)this.cues.spent=now;if(this.charged)this.cues.ready=now;
      this.renderPic();this.updHud();
-    }
+    }else if(!Guide.is('hu')){this.cues.blocked={at:now,size:j.size};}
   }
+  this.renderCues(now);
   if(this.course&&this.reveals===12){this.end();return;}
   const smalls=this.jellies.filter(j=>j.type==='n'&&j.size===0);
   if(smalls.length<8&&this.spawned<40){
@@ -1775,6 +2007,23 @@ const Hunt={
   if(Guide.is('hu')&&changed)Guide.huntFrame();
   if(!this.running)return;
   this.raf=requestAnimationFrame(()=>this.loop());
+ },
+ renderCues(now){
+  const cues=this.cues,items=[],ice=now<this.freezeUntil,arena=$('#arena');
+  if(arena.classList.contains('hu-frozen')!==ice)arena.classList.toggle('hu-frozen',ice);
+  if(cues.gain&&now-cues.gain.at<1050)items.push(['score','+'+cues.gain.pts.toLocaleString('sv-SE')+' p']);
+  if(cues.picture!=null&&now-cues.picture<2200)items.push(['picture','Hel bild!']);
+  if(cues.gold&&now-cues.gold.at<1650)items.push(['time',cues.gold.secs?'Guld! +'+cues.gold.secs+' sekunder':'Guld hittat!']);
+  if(ice)items.push(['ice','Klisterstopp']);
+  if(!ice&&cues.blocked&&cues.blocked.size>this.level&&now-cues.blocked.at<740)items.push(['blocked','För stor ännu']);
+  if(cues.spent!=null&&now-cues.spent<1150)items.push(['spent','×1,5 använd']);
+  if(this.charged&&cues.ready!=null&&now-cues.ready<1350)items.push(['ready','Ny laddning']);
+  if(cues.grow!=null&&now-cues.grow<1200)items.push(['growth','Hålet växte']);
+  const first=items.slice(0,4),key=first.map(item=>item[1]).join('|');if(key===this.cueKey)return;this.cueKey=key;
+  if(!key){resetFb('hu');return;}
+  const box=$('#hu-feedback'),line=document.createElement('div');line.className='hu-cues';
+  for(const [kind,text] of first){const tag=document.createElement('span');tag.dataset.cue=kind;tag.textContent=text;if(line.childElementCount)line.append(' ');line.append(tag);}
+  box.replaceChildren(line);
  },
  spark(j,color,t,contact=this.hole){if(!reducedMotion){
   if(this.effects.length>=24)this.effects.shift();
@@ -1804,14 +2053,16 @@ const Hunt={
    }
   }
   this.paintCache ||= new Map();
+  const nextSize=this.chainPrefix(),nextTarget=!this.course&&!Guide.is('hu')&&!this.charged&&nextSize>0&&nextSize<=this.level&&now>=this.freezeUntil?nextSize:-1;
   for(const j of this.jellies){
    const blocked=j.type==='n'&&j.size>this.level, base=j.type==='g'?'#ffc757':j.type==='k'?'#b6e7ff':COLORS[j.color].css;
    const phase=(!reducedMotion&&this.running)?now*.004+j.x*.097+j.y*.028:0;
    const squish=phase?Math.sin(phase)*.055:0, lift=phase?Math.sin(phase)*1.6:0;
    c.save();c.globalAlpha=blocked?.68:1;c.fillStyle='#09071d68';c.beginPath();c.ellipse(j.x+1.5,j.y+j.r*.65,j.r*1.07,j.r*.44,0,0,Math.PI*2);c.fill();
    c.translate(j.x,j.y+lift);c.scale(1-squish,1+squish);
-   const key=j.type+':'+j.color+':'+j.r+':'+blocked;let sprite=this.paintCache.get(key);
-   if(!sprite){sprite=this.paintGel(j,base,blocked);this.paintCache.set(key,sprite);}
+   const chainTarget=j.type==='n'&&!blocked&&j.size===nextTarget;
+   const key=j.type+':'+j.color+':'+j.r+':'+blocked+':'+(chainTarget?j.size:0);let sprite=this.paintCache.get(key);
+   if(!sprite){sprite=this.paintGel(j,base,blocked,chainTarget);this.paintCache.set(key,sprite);}
    const side=sprite.width/2;c.drawImage(sprite,-side*.5,-side*.5,side,side);
    if(j.type==='g'||j.type==='k'){
     const beat=reducedMotion||!this.running ? .48 : .42+Math.sin(phase*.65)*.2; c.globalAlpha=beat;
@@ -1819,7 +2070,7 @@ const Hunt={
     if(j.type==='k')c.setLineDash([1.6,2.8]);c.stroke();c.setLineDash([]);c.globalAlpha=1;
    }
    if(blocked){
-    const x=j.r*.49,y=j.r*.54;
+    c.globalAlpha=1;const x=j.r*.49,y=j.r*.54;
     c.fillStyle='#121426';c.beginPath();c.arc(x,y,6.8,0,Math.PI*2);c.fill();
     c.strokeStyle='#f2eaff';c.lineWidth=1.25;c.beginPath();c.arc(x,y-.8,2.2,Math.PI,0);c.stroke();
     c.fillStyle='#f2eaff';c.fillRect(x-3.25,y-.6,6.5,4.7);
@@ -1851,25 +2102,36 @@ const Hunt={
     c.beginPath();c.arc(cx,cy,2.4,0,Math.PI*2);c.fill();c.stroke();
    }
   }
-  if(frozen){c.beginPath();c.arc(this.hole.x,this.hole.y,hr+4,-Math.PI/2,-Math.PI/2+2*Math.PI*Math.min(1,(this.freezeUntil-now)/GV.SCORING.hunt.freezeMs));c.strokeStyle='#6bd6ff';c.stroke();}
+  if(frozen){c.save();if(reducedMotion)c.setLineDash([3,3]);c.beginPath();c.arc(this.hole.x,this.hole.y,hr+4,-Math.PI/2,-Math.PI/2+2*Math.PI*(reducedMotion?1:Math.min(1,(this.freezeUntil-now)/GV.SCORING.hunt.freezeMs)));c.strokeStyle='#6bd6ff';c.stroke();c.restore();}
  },
- paintGel(j,base,blocked){
-  const size=Math.ceil(j.r+2)*4,te=document.createElement('canvas');te.width=te.height=size;const c=te.getContext('2d');c.translate(size/2,size/2);c.scale(2,2);
+ paintGel(j,base,blocked,chainTarget=false){
+  const size=Math.ceil(j.r+(chainTarget?7:2))*4,te=document.createElement('canvas');te.width=te.height=size;const c=te.getContext('2d');c.translate(size/2,size/2);c.scale(2,2);
   const r=j.r,g=c.createLinearGradient(-r*.74,-r,r*.66,r);g.addColorStop(0,'#fff9ff');g.addColorStop(.34,base);g.addColorStop(.78,base);g.addColorStop(1,j.type==='k'?'#7551b2':'#554078');
   c.beginPath();c.ellipse(0,0,r,r*.94,0,0,Math.PI*2);c.fillStyle=g;c.fill();c.strokeStyle=j.type==='k'?'#e0eaff':j.type==='g'?'#fff1aa':blocked?'#fff9':'#ffffff50';c.lineWidth=blocked?1.3:.85;if(blocked)c.setLineDash([2,2]);c.stroke();c.setLineDash([]);
-  c.strokeStyle='#ffffff90';c.lineWidth=1.1;c.beginPath();c.ellipse(-r*.13,-r*.1,r*.69,r*.67,0,3.82,4.84);c.stroke();c.font='bold '+Math.round(r*1.25)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#20132a';c.fillText(j.type==='k'?'❄':j.type==='g'?'◎':COLORS[j.color].sym,0,.9);return te;
+  c.strokeStyle='#ffffff90';c.lineWidth=1.1;c.beginPath();c.ellipse(-r*.13,-r*.1,r*.69,r*.67,0,3.82,4.84);c.stroke();c.font='bold '+Math.round(r*1.25)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#20132a';c.fillText(j.type==='k'?'❄':j.type==='g'?'◎':COLORS[j.color].sym,0,.9);
+  if(chainTarget){
+   const outer=r+3,arm=4.5;c.lineJoin='round';c.beginPath();
+   for(const sx of [-1,1])for(const sy of [-1,1]){c.moveTo(sx*(outer-arm),sy*outer);c.lineTo(sx*outer,sy*outer);c.lineTo(sx*outer,sy*(outer-arm));}
+   c.lineWidth=3.8;c.strokeStyle='#1b1530';c.stroke();c.lineWidth=1.65;c.strokeStyle='#f1e5ff';c.stroke();
+   const nX=r*.70,nY=-r*.71;c.fillStyle='#291d41';c.strokeStyle='#f1e5ff';c.lineWidth=1;c.fillRect(nX-6.5,nY-7,13,14);c.strokeRect(nX-6.5,nY-7,13,14);
+   c.font='800 11.5px system-ui';c.fillStyle='#fff4ff';c.fillText(String(j.size+1),nX,nY+.65);
+  }
+  return te;
  },
+ chainPrefix(){return this.charged?3:this.streak.at(-2)===0&&this.streak.at(-1)===1?2:this.streak.at(-1)===0?1:0;},
  updHud(){
   $('#hu-pts').textContent=this.score+' p'+(this.charged?' · ×1,5':'');
   $('#scr-hunt').classList.toggle('all-revealed',this.reveals===12);
   $('#hu-progress').textContent='Bild '+this.reveals+'/12';
   $('#hu-growth').textContent=this.level===2?'Hål 3/3 · max':'Hål '+(this.level+1)+'/3 · '+(3-this.growth%3)+' kvar';
-  const prefix=this.charged?3:this.streak.at(-2)===0&&this.streak.at(-1)===1?2:this.streak.at(-1)===0?1:0;
+  const prefix=this.chainPrefix();
   const box=$('#hunt-chain'),label=$('#hunt-chain-label');box.dataset.ready=String(this.charged);
-  const sizes=['liten','mellan','stor'],next=sizes[prefix];
-  const msg=this.charged?'Laddat · nästa gelé ×1,5':prefix?'Följd '+prefix+'/3 · nästa: '+next:'Följd: liten → mellan → stor';
-  label.textContent=msg;
-  box.querySelectorAll('i').forEach((v,i)=>{v.classList.toggle('done',i<prefix);v.classList.toggle('next',i===prefix&&this.level>=i);});
+  const sizes=['liten','mellan','stor'],next=sizes[prefix],active=!this.course&&!Guide.is('hu')&&!this.charged&&prefix>0;
+  const available=active&&this.jellies.some(j=>j.type==='n'&&j.size===prefix);
+  const state=active?(this.level<prefix?'growth':available?'target':'spent'):'normal';box.dataset.state=state;
+  const msg=this.charged?'Laddat · nästa gelé ×1,5':state==='growth'?'Väx till hål '+(prefix+1)+'/3':state==='spent'?'Storlek '+(prefix+1)+' är slut':prefix?'Följd '+prefix+'/3 · nästa: '+next:'Följd: liten → mellan → stor';
+  if(label.textContent!==msg)label.textContent=msg;
+  box.querySelectorAll('i').forEach((v,i)=>{v.classList.toggle('done',i<prefix);v.classList.toggle('next',i===prefix&&this.level>=i&&state!=='spent');});
  },
  renderPic(){
   const el=$('#pic');el.innerHTML='';
@@ -1888,10 +2150,10 @@ const Hunt={
   if(!this.running)return;
   this.running=false;this.ticker?.pause();this.clearInput();cancelAnimationFrame(this.raf);
   resetFb('hu');sfx('end');
-  if(this.course){Course.finish(this.reveals,this.ticker.left());return;}
+  if(this.course){Course.finish(this.reveals,this.ticker.left(),this.jellies);return;}
   if(this.practice){
    $('#rs-eyebrow').textContent='ÖVNING KLAR';
-   $('#rs-title').textContent='Jaktövning: '+this.score+' p';
+   $('#rs-title').textContent='Jaktövning: '+this.score+' p';$('#rs-summary').textContent='';
    $('#rs-body').innerHTML='<div class="stat"><span>Poäng</span><span>'+this.score+'</span></div><div class="stat"><span>Bildrutor</span><span>'+this.reveals+'/12</span></div>'+receiptView('hunt',this.runReceipt,this.score)+'<p class="sub" style="margin-top:8px">Övningspoäng sparas inte i matchen.</p>';
    $('#rs-next').textContent='Till startsidan';
    show('#scr-result');
@@ -1902,7 +2164,7 @@ const Hunt={
   addXP('hu',10);
   afterCommit({
    eyebrow:'GREN 2 KLAR',
-   title:'Jakt klar, '+(LS.names.me||'du')+'!',
+   title:'Jakt klar, '+(LS.names.me||'du')+'!',score:this.score,
    body:'<div class="stat"><span>Poäng</span><span>'+this.score+'</span></div>'+
         '<div class="stat"><span>Bildrutor frilagda</span><span>'+this.reveals+'/12</span></div>'+
         '<div class="stat"><span>Guldgeléer</span><span>'+this.golds+' (+'+(this.golds*GV.SCORING.hunt.goldSec)+'s)</span></div>'+receiptView('hunt',this.runReceipt,this.score)
@@ -1927,17 +2189,20 @@ const Chain={
  boardSignature:'',
  cs:null,path:null,drawing:false,practice:false,att:0,
  start(p,opts){
-  this.abortFlight?.();this.presentation=(this.presentation||0)+1;this.animating=false;this._backup=null;this.boardSignature='';this.previewMemo=null;$('#ch-back').disabled=false;
-  this.p=p;this.practice=!!opts?.practice;this.daily=opts?.daily||null;this.att=opts?.att||0;
+  this.abortFlight?.();this.presentation=(this.presentation||0)+1;this.animating=false;this._backup=null;this.lastLanding=null;this.boardSignature='';this.previewMemo=null;$('#ch-back').disabled=false;
+  this.p=p;this.practice=!!opts?.practice;this.daily=opts?.daily||null;this.workshop=opts?.workshop||null;this.att=opts?.att||0;
+  $('#scr-chain').classList.toggle('chain-work',!!this.workshop);
+  $('#ch-instructions').textContent=this.workshop?this.workshop.goal:'Dra eller tryck rutorna. Släpp utanför för att avbryta.';
   const st=opts?.derived; /* härlett final-läge vid matchspel */
-  if(this.practice){this.cs=GV.newChainState(this.daily?GV.strSeed("dagens-fyra:A:"+this.daily.day):(Math.random()*4294967296)>>>0);}
+  if(this.workshop)this.cs=Workshop.chainState(this.workshop);
+  else if(this.practice){this.cs=GV.newChainState(this.daily?GV.strSeed("dagens-fyra:A:"+this.daily.day):(Math.random()*4294967296)>>>0);}
   else{
    /* kopiera min sidas tillstånd djupt så förhandsräkning inte muterar härledningen */
    this.cs=JSON.parse(JSON.stringify(st.states[p]));
   }
   this.path=null;this.drawing=false;
   const notice=$('#ch-feedback');notice.textContent='';notice.classList.remove('on');delete notice.dataset.kind;
-  $('#ch-who').textContent=this.daily?'Dagens fyra':this.practice?'Övning':(LS?.names?.me||'Du');
+  $('#ch-who').textContent=this.workshop?this.workshop.name:this.daily?'Dagens fyra':this.practice?'Övning':(LS?.names?.me||'Du');
   $('#ch-pts').textContent=this.cs.score+'p';
   this.render();
   this.updHud();
@@ -1991,23 +2256,31 @@ const Chain={
    if(t===GV.CH.BUBBLE&&markSet.has(i)){const m=document.createElement('span');m.className='gmark';m.textContent='❄';d.appendChild(m);}
    if(t===GV.CH.SWITCH){const m=document.createElement('span');m.className='mark';m.textContent=GV.COLORS[GV.cellAux(v)].sym;d.appendChild(m);}
    const coord='ABCDEF'[i%6]+(Math.floor(i/6)+1);
-   const what=v===-2?'Geléfiguren':t<4?GV.COLORS[t].name+' gelé':({4:markSet.has(i)?'Bubbla med klister':'Bubbla',5:'Sockervakt',6:'Växlar till '+GV.COLORS[GV.cellAux(v)].name,7:'Klocka'})[t];
+   const what=v===-2?'Geléfiguren':v<0?'Tom ruta':t<4?GV.COLORS[t].name+' gelé':({4:markSet.has(i)?'Bubbla med klister':'Bubbla',5:'Sockervakt',6:'Växlar till '+GV.COLORS[GV.cellAux(v)].name,7:'Klocka'})[t];
+   if(v===-1){d.disabled=true;d.classList.add('is-void');d.textContent='·';}
    d.dataset.desc=coord+', '+what;d.setAttribute('aria-label',d.dataset.desc);
    b.appendChild(d);
   }
   if(prev!==null)b.children[Number(prev)]?.focus({preventScroll:true});
   }
-  const path=this.path||[],last=path.at(-1)??this.cs.avatar,seen=new Set(path);let color=-1;
-  for(const i of path){const v=this.cs.board[i],t=GV.cellType(v);if(t<4)color=t;else if(t===GV.CH.SWITCH)color=GV.cellAux(v);}
+  const path=this.path||[],last=path.at(-1)??this.cs.avatar,seen=new Set(path);let color=-1,marked=0;
+  const markSet=new Set(this.cs.marks||[]);
+  for(const i of path){const v=this.cs.board[i],t=GV.cellType(v);if(t<4)color=t;else if(t===GV.CH.SWITCH)color=GV.cellAux(v);
+   else if(t===GV.CH.BUBBLE&&markSet.has(i)&&!this.cs.rescued.includes(this.cs.bubbleIds[i]??i))marked++;
+  }
   const next=new Set(path.length?GV.chainNeighbors(last).filter(i=>{const v=this.cs.board[i],t=GV.cellType(v);return !seen.has(i)&&v>=0&&t!==GV.CH.GUARD&&t!==GV.CH.CLOCK&&(t>=4||color<0||color===t)&&(!Guide.is('fi')||Guide.allowedChain(path,i));}):[]);
   const landing=this.path?.length>=3&&GV.chainValidPath(this.cs.board,this.cs.avatar,this.path)?last:-1;const neighbors=landing>=0?GV.chainNeighbors(landing):[];
   for(let i=0;i<36;i++){
-   const d=b.children[i],index=path.indexOf(i),old=d.querySelector('.path-step');d.classList.toggle('path',index>=0);d.classList.toggle('chain-next',next.has(i));d.classList.toggle('chain-land',i===landing);d.classList.toggle('guard-preview',neighbors.includes(i)&&GV.cellType(this.cs.board[i])===GV.CH.GUARD);d.classList.toggle('bubble-preview',index>=0&&GV.cellType(this.cs.board[i])===GV.CH.BUBBLE);
+   const d=b.children[i],index=path.indexOf(i),old=d.querySelector('.path-step');d.classList.toggle('path',index>=0);d.classList.toggle('chain-next',next.has(i));d.classList.toggle('chain-land',i===landing);d.classList.toggle('guard-preview',neighbors.includes(i)&&GV.cellType(this.cs.board[i])===GV.CH.GUARD&&!this.cs.guardsHit.includes(this.cs.guardIds[i]??i));d.classList.toggle('bubble-preview',index>=0&&GV.cellType(this.cs.board[i])===GV.CH.BUBBLE);d.classList.toggle('marked-preview',index>=0&&GV.cellType(this.cs.board[i])===GV.CH.BUBBLE&&markSet.has(i));
    if(index<0){old?.remove();}else if(old){old.textContent=index+1;}else{const n=document.createElement('span');n.className='path-step';n.textContent=index+1;n.setAttribute('aria-hidden','true');d.append(n);}
-   const text=d.dataset.desc+(index>=0?', vald':'');if(d.getAttribute('aria-label')!==text)d.setAttribute('aria-label',text);
+   const recent=!path.length&&this.lastLanding?.land===i&&i===this.cs.avatar,tag=d.querySelector('.land-tag');
+   d.classList.toggle('last-landing',recent);
+   if(recent){d.dataset.reward=String(this.lastLanding.reward);if(!tag){const v=document.createElement('i');v.className='land-tag';v.setAttribute('aria-hidden','true');v.textContent='✓';d.append(v);}}
+   else if(tag){tag.remove();delete d.dataset.reward;}
+   const text=d.dataset.desc+(index>=0?', vald':recent?', senaste landning':'');if(d.getAttribute('aria-label')!==text)d.setAttribute('aria-label',text);
   }
   this.updateTrace();
-  this.previewScore();Guide.chainPath();
+  this.previewScore({color,land:landing,marked});Guide.chainPath();
  },
  updateTrace(){
   const b=$('#chainboard');let svg=b.querySelector('.chain-trace');if(!this.path?.length){svg?.remove();return;}
@@ -2017,23 +2290,48 @@ const Chain={
  updHud(){
   $('#ch-confirm').disabled=this.animating||!GV.chainValidPath(this.cs.board,this.cs.avatar,this.path);
   $('#ch-undo').disabled=(!this.path||!this.path.length)&&!(this.practice&&this._backup);
-  $('#ch-move').textContent=Guide.is('fi')?'Övning':this.practice&&!this.daily?'Fri kedjning':('Drag '+(this.moveIndex+1)+'/'+GV.SCORING.chain.moves);
-  $('#ch-charge').textContent=this.cs.charged?'×1,5 laddad':'';
-  $('#ch-hint').textContent=this.path?.length?(this.path.length<3?'Minst 3 rutor':this.drawing?'Släpp på brädet':'Kedjan är klar att spela'):'Dra från figuren · minst 3 i samma färg';
+  $('#ch-move').textContent=this.workshop?'Ett drag':Guide.is('fi')?'Övning':this.practice&&!this.daily?'Fri kedjning':('Drag '+(this.moveIndex+1)+'/'+GV.SCORING.chain.moves);
+  $('#ch-charge').textContent=this.cs.charged?'×1,5 nu':'';
+  $('#ch-hint').textContent='Dra från figuren · minst 3 rutor';
  },
- previewScore(){
-  const el=$('#ch-preview');el.dataset.reward='false';
-  if(!this.path||this.path.length<3){el.textContent=this.path?.length?this.path.length+' av minst 3 rutor':'Välj tre eller fler rutor';el.style.color='';return;}
-  if(!GV.chainValidPath(this.cs.board,this.cs.avatar,this.path)){el.textContent='Inte en giltig kedja';el.style.color='#ffabba';return;}
-  const key=this.boardSignature+'|'+this.path.join(',')+'|'+this.cs.score+'|'+this.cs.charged+'|'+this.moveIndex;let r;
-  if(this.previewMemo?.key===key)r=this.previewMemo.result;else{r=GV.applyChainMove(JSON.parse(JSON.stringify(this.cs)),this.p,this.path,{moveIndex:this.practice&&!this.daily?0:this.moveIndex});this.previewMemo={key,result:r};}
-  el.style.color='';el.dataset.reward=String(Boolean(r.jackpot||(!this.daily&&r.glueSent)));
-  el.textContent='→ '+'ABCDEF'.charAt(r.land%6)+(Math.floor(r.land/6)+1)+' · +'+r.sc+' p'+(r.rescued?' · '+r.rescued+(r.rescued>1?' bubblor':' bubbla'):'')+(r.parts.some(x=>/sockervakt/i.test(x.label))?' · vaktträff':'')+(!this.daily&&r.glueSent?' · skickar klister':'')+(r.jackpot?' · JACKPOTT':'');
+ landingReceipt(r,length){
+  const guard=r.parts.find(x=>/sockervakt/i.test(x.label)),bonus=r.parts.find(x=>/bubbelräddning/i.test(x.label));
+  const n=guard?guard.pts/GV.SCORING.chain.guard:0,marked=r.rescued-(bonus?bonus.pts/GV.SCORING.chain.rescue:0);
+  const bubble=r.rescued?r.rescued+(r.rescued===1?' bubbla':' bubblor')+(marked?' ('+marked+' utan bonus)':''):'';
+  const hits=n?n+' vaktträff'+(n>1?'ar':''):'';
+  const next=this.cs.charged&&((this.practice&&!this.workshop&&!this.daily)||this.moveIndex<GV.SCORING.chain.moves-1);
+  const glue=!this.daily&&!this.workshop&&r.glueSent;
+  return {land:r.land,coord:'ABCDEF'[r.land%6]+(Math.floor(r.land/6)+1),length,next,score:r.sc,
+   bonus:[bubble,hits,r.jackpot?'Jackpott':'',glue?'Klister skickat':''].filter(Boolean).join(' · '),reward:Boolean(r.jackpot||glue)};
+ },
+ previewScore({color,land,marked}){
+  const el=$('#ch-preview'),path=this.path||[],n=path.length,needed=GV.SCORING.chain.chainForCharge;
+  const nextTurn=!this.workshop&&!Guide.is('fi')&&((this.practice&&!this.daily)||this.moveIndex<GV.SCORING.chain.moves-1);
+  const current=GV.COLORS[color],pathEl=$('#ch-preview-path'),recent=!n&&this.lastLanding?this.lastLanding:null;
+  if(el.dataset.last!==String(Boolean(recent)))el.dataset.last=String(Boolean(recent));
+  const set=(node,text)=>{if(node.textContent!==text)node.textContent=text;};
+  if(pathEl.dataset.color!==String(color))pathEl.dataset.color=String(color);
+  const write=(main,track,bonus='',reward=false)=>{
+   if(el.dataset.reward!==String(reward))el.dataset.reward=String(reward);
+   set($('#ch-preview-main'),main);set(pathEl,track);set($('#ch-preview-bonus'),bonus);
+  };
+  if(recent){write('Landade '+recent.coord+' · +'+recent.score+' p',recent.length+' rutor'+(recent.next?' · Nästa ×1,5':''),recent.bonus,recent.reward);return;}
+  const charge=nextTurn?(n>=needed?' · Nästa ×1,5':' · '+(needed-n)+' till laddning'):'';
+  const turns=n?(current?current.sym+' '+current.name[0].toUpperCase()+current.name.slice(1):'Ingen färg än')+' · '+n+(n===1?' ruta':' rutor')+charge:(nextTurn?needed+' rutor ger ×1,5 nästa drag':'');
+  if(land<0){write(!n?'Välj minst 3 rutor':n<3?n+' av minst 3 rutor':!current?'Kedjan behöver en färg':'Inte en giltig kedja',turns,marked?'Märkt bubbla ger inga bubbelpoäng':'');return;}
+  const key=this.boardSignature+'|'+path.join(',')+'|'+this.cs.score+'|'+this.cs.charged+'|'+this.moveIndex;let r;
+  if(this.previewMemo?.key===key)r=this.previewMemo.result;else{r=GV.applyChainMove(JSON.parse(JSON.stringify(this.cs)),this.p,path,{moveIndex:this.practice&&!this.daily?0:this.moveIndex});this.previewMemo={key,result:r};}
+  const glue=!this.daily&&!this.workshop&&r.glueSent;
+  const bubbles=r.rescued?r.rescued+(r.rescued===1?' bubbla':' bubblor')+(marked?' ('+marked+' utan bonus)':''):'';
+  const guard=r.parts.find(x=>/sockervakt/i.test(x.label));
+  const hits=guard?(guard.pts/GV.SCORING.chain.guard)+' vaktträff'+(guard.pts>GV.SCORING.chain.guard?'ar':''):'';
+  const special=r.jackpot?'Jackpott'+(glue?' + klister':''):glue?'Skickar klister':'';
+  write('→ '+'ABCDEF'.charAt(r.land%6)+(Math.floor(r.land/6)+1)+' · +'+r.sc+' p'+(this.cs.charged?' (×1,5)':''),turns,[bubbles,hits,special].filter(Boolean).join(' · '),Boolean(r.jackpot||glue));
  },
  commit(){
   if(this.animating)return;
   if(!this.path||this.path.length<3||!GV.chainValidPath(this.cs.board,this.cs.avatar,this.path)){this.path=null;this.render();return;}
-  if(this.practice&&!this.daily&&owned('tr-fi'))this._backup=JSON.parse(JSON.stringify(this.cs));
+  if(this.practice&&!this.daily&&!this.workshop&&owned('tr-fi'))this._backup=JSON.parse(JSON.stringify(this.cs));
   const path=this.path.slice();this.path=null;
   if(!this.practice){
    /* Kanonisk kontroll: draget måste överleva exakt den omräkning motståndarens mobil gör */
@@ -2053,31 +2351,35 @@ const Chain={
   if(!r.ok)return;
   const practice=this.practice;
   if(!practice){commitEvent({k:'c',p:LS.me,att:this.att,path,glue:r.glueSent});addXP('fi',path.length>=5?20:0);}
-  const session=this.presentation;
+  const session=this.presentation,landed=this.landingReceipt(r,path.length);
   const present=()=>{
    if(session!==this.presentation||!$('#scr-chain').classList.contains('active'))return;
    this.animating=false;$('#ch-back').disabled=false;
-   sfx(r.jackpot?'jackpot':'land');this.render();this.updHud();
+   sfx(r.jackpot?'jackpot':'land');
+   if(this.workshop){Workshop.finish(this.workshop,r.sc);return;}
+   if(practice&&!Guide.is('fi'))this.lastLanding=landed;
+   this.render();this.updHud();
    if(this.daily){
     this.daily.points.push(r.sc);
+    this.daily.receipts?.push({parts:r.parts,length:path.length,charge:this.cs.charged});
     if(this.daily.points.length===GV.SCORING.chain.moves){Daily.finish(this.daily);return;}
     this.moveIndex++;
     $('#ch-pts').textContent=this.cs.score+'p';
     if(!GV.chainHasMove(this.cs.board,this.cs.avatar))this.reshuffle();
-    else fb('ch-feedback','+'+r.sc+' p · '+(r.jackpot?'Klockjackpott!':'Nästa drag'),'gold');
-    this.updHud();floatText('#chainboard','+'+r.sc);$('#chainboard').children[r.land]?.classList.add('landpulse');
+    else fb('ch-feedback','Nästa drag','gold');
+    this.updHud();if(!reducedMotion)$('#chainboard').children[r.land]?.classList.add('landpulse');
     return;
    }
    if(practice){
-    fb('ch-feedback','+'+r.sc+' p · '+(r.jackpot?'Klockjackpott!':'Dra vidare'),'gold');
+    fb('ch-feedback',Guide.is('fi')?'+'+r.sc+' p · '+(r.jackpot?'Klockjackpott!':'Dra vidare'):'Dra vidare','gold');
     $('#ch-pts').textContent=this.cs.score+'p';
     if(!GV.chainHasMove(this.cs.board,this.cs.avatar))this.reshuffle();
-    floatText('#chainboard','+'+r.sc);
-    $('#chainboard').children[r.land]?.classList.add('landpulse');Guide.chainDone(r);
+    if(Guide.is('fi'))floatText('#chainboard','+'+r.sc);
+    if(!reducedMotion)$('#chainboard').children[r.land]?.classList.add('landpulse');Guide.chainDone(r);
     return;
    }
    const partLines=r.parts.map(x=>'<div class="stat"><span>'+x.label+'</span><span>+'+x.pts+'</span></div>').join('');
-   afterCommit({eyebrow:'DRAG '+(this.moveIndex+1)+' AV '+GV.SCORING.chain.moves,title:'+'+r.sc+' poäng!',
+   afterCommit({eyebrow:'DRAG '+(this.moveIndex+1)+' AV '+GV.SCORING.chain.moves,title:'+'+r.sc+' poäng!',summary:'Landade '+landed.coord+' · '+landed.length+' rutor'+(landed.next?' · Nästa ×1,5':''),
     body:partLines+'<div class="stat"><span>Klister skickat</span><span>'+(r.glueSent?'ja':'nej')+'</span></div><div class="stat"><span>Din finalpoäng</span><span>'+this.cs.score+'</span></div>'});
   };
   if(reducedMotion||!Element.prototype.animate){present();return;}
@@ -2116,7 +2418,7 @@ const Chain={
  cancelPointer(showNotice=false){if(!this.drawing)return;this.path=this.priorPath;this.endPointer();this.render();this.updHud();if(showNotice)fb('ch-feedback','Draget avbröts','cancel');},
  undoCell(){
   if(this.path?.length){this.path.pop();if(!this.path.length)this.path=null;this.render();this.updHud();return;}
-  if(this.practice&&this._backup){this.cs=this._backup;this._backup=null;fb('ch-feedback','Draget ångrat (träning)','gold');this.render();this.updHud();}
+  if(this.practice&&this._backup){this.cs=this._backup;this._backup=null;this.lastLanding=null;fb('ch-feedback','Draget ångrat (träning)','gold');this.render();this.updHud();}
  },
  boardIndexFromEvent(e){
   const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-ch]');
@@ -2151,12 +2453,12 @@ const Chain={
   const i=+d.dataset.ch,dr={ArrowUp:-6,ArrowDown:6,ArrowLeft:-1,ArrowRight:1}[e.key];
   if(dr===undefined)return;
   e.preventDefault();const n=i+dr;
-  if(n>=0&&n<36&&(Math.abs(dr)===6||Math.floor(i/6)===Math.floor(n/6)))b.children[n]?.focus();
+  for(let j=n;j>=0&&j<36&&(Math.abs(dr)===6||Math.floor(i/6)===Math.floor(j/6));j+=dr)if(!b.children[j]?.disabled){b.children[j]?.focus();break;}
  });
  b.addEventListener('pointerdown',e=>{
   if(Chain.drawing||Chain.animating||(Guide.is('fi')&&Guide.paused)||!e.isPrimary||e.button!==0)return;
   const i=Chain.boardIndexFromEvent(e);
-  if(i===null)return;
+  if(i===null||Chain.cs.board[i]===-1)return;
   e.preventDefault();
   Chain.pointerId=e.pointerId;Chain.pointerStart=i;Chain.lastSample=[e.clientX,e.clientY];Chain.moved=false;Chain.priorPath=Chain.path?.slice()||[];
   Chain.drawing=true;const notice=$('#ch-feedback');if(notice.dataset.kind==='cancel'){notice.textContent='';notice.classList.remove('on');delete notice.dataset.kind;}
@@ -2197,7 +2499,7 @@ const Chain={
  });
  $('#ch-confirm').addEventListener('click',()=>{if(Chain.animating)Chain.finishFlight?.();else Chain.commit();});
  $('#ch-undo').addEventListener('click',()=>Chain.undoCell());
- $('#ch-back').addEventListener('click',()=>{Chain.cancelPointer();Chain.path=null;if(Chain.daily){Chain.daily=null;refreshStart();show('#scr-start');return;}route();});
+ $('#ch-back').addEventListener('click',()=>{Chain.cancelPointer();Chain.path=null;if(Chain.workshop){Workshop.open();return;}if(Chain.daily){Chain.daily=null;refreshStart();show('#scr-start');return;}route();});
 })();
 
 /* ---- Flöde, delning, profil ---- */
@@ -2263,7 +2565,7 @@ function renderIntro(st,act){
  const kl=isSprint?0:GV.glueFromSprint(st.ev,0,act.att,1-LS.me);
  if(kl)$('#in-help').innerHTML+='<p><strong>'+kl+' märkt klister</strong> väntar på din arena — det bromsar dig kort, bara en gång.</p>';
  $('#in-standing').innerHTML='<p class="turn-chip">DIN TUR ATT SPELA</p>'+roundPills(st)+standingRows(st);
- $('#in-play').textContent=isSprint?'Spela sprinten ▶':'Spela jakten ▶';
+ $('#in-play').textContent=isSprint?'Spela sprinten ▶':'Spela jakten ▶';$('#in-note').textContent='Klockan startar först när rundan börjar.';
  $('#in-share').style.display='none';
  show('#scr-intro');
  showTip(isSprint?'sp':'hu');
@@ -2275,11 +2577,11 @@ function renderChainIntro(st,act){
  $('#in-round').textContent='GREN 3 · FINALEN'+(act.att>0?' · OMSPEL':'');
  $('#in-title').textContent='Gelégläntan';
  $('#in-sub').textContent='Det står '+st.wins[LS.me]+'–'+st.wins[1-LS.me]+'. Fyra drag var avgör matchen.';
- $('#in-help').innerHTML='<b>Dra en kedja från figuren</b><p>Minst tre geléer i samma färg, åt alla åtta håll, utan återbesök. Gelé 10 p, bubbelräddning +30, första träffen på en sockervakt +80. Kedja på fem eller fler laddar nästa drag ×1,5. Räddning + vakt i samma drag skickar klister som tar bort motståndarens nästa räddningsbonus (max två, aldrig sista draget).</p><p>Du har gjort '+myMoves+' av 4 drag. Motståndaren har gjort '+oppMoves+'.</p><p>Vid lika finalpoäng avgör antalet räddade bubblor.</p>';
+ $('#in-help').innerHTML='<b>Dra en kedja från figuren</b><p>Välj minst tre geléer. Du har gjort '+myMoves+' av 4 drag, motståndaren '+oppMoves+'.</p><details><summary>Poäng och bonusar</summary><p>Följ samma färg åt alla åtta håll, utan återbesök. Gelé 10 p, bubbelräddning +30, första träffen på en sockervakt +80. Fem eller fler laddar nästa drag ×1,5. Räddning och vakt i samma drag kan skicka klister. Vid lika finalpoäng avgör antalet räddade bubblor.</p></details>';
  $('#in-standing').innerHTML='<p class="turn-chip">DIN TUR I FINALEN</p>'+roundPills(st)+standingRows(st)+
   '<div class="stat"><span>Din finalpoäng</span><span>'+fin.states[LS.me].score+'</span></div>'+
   '<div class="stat"><span>Motståndarens finalpoäng</span><span>'+fin.states[1-LS.me].score+'</span></div>';
- $('#in-play').textContent='Dra din kedja ▶';
+ $('#in-play').textContent='Dra din kedja ▶';$('#in-note').textContent='Ingen klocka i finalen.';
  $('#in-share').style.display='none';
  show('#scr-intro');
  showTip('fi');
@@ -2291,7 +2593,7 @@ function renderWait(st){
  if(st.phase==='rounds'){
   for(const r of [0,1]){const sc=GV.scoreRound(st.ev,r);if(!sc.done){next=r===0?'Gelésprinten':'Slukarjakten';break;}}
  }else next='Gelégläntan';
- $('#wt-sub').textContent=next?'Motståndaren ska spela '+next+' och skicka tillbaka länken.':'Öppna den nya länken när motståndaren har spelat.';
+ $('#wt-sub').textContent=next?'Nästa för motståndaren: '+next+'.':'Motståndaren spelar sin tur.';
  $('#wt-standing').innerHTML=(LS.hosted&&LS.dirty?'':'<p class="wait-receipt">Ditt drag finns sparat på den här mobilen.</p>')+roundPills(st)+standingRows(st);
  if(LS.hosted){
   $('#wt-title').textContent=LS.dirty?'Ditt drag väntar på synk':'Väntar på '+namesOr(1-LS.me);
@@ -2307,7 +2609,7 @@ function renderWait(st){
 function afterCommit(o){
  const st=deriveLocal();
  $('#rs-eyebrow').textContent=o.eyebrow;
- $('#rs-title').textContent=o.title;
+ $('#rs-title').textContent=o.title;$('#rs-summary').textContent=o.summary??(o.score==null?'':o.score.toLocaleString('sv-SE')+' p · sparat');
  $('#rs-body').innerHTML=o.body+'<div style="height:8px"></div>'+roundPills(st)+standingRows(st);
  $('#rs-next').textContent=st.done?'Se matchresultatet':LS.hosted?'Se matchläget':'Dela länken till nästa tur';
  show('#scr-result');
@@ -2340,11 +2642,11 @@ function renderShare(){
  const link=matchLink(),opp=namesOr(1-LS.me),act=GV.roundForMe(st,LS.me),itsMyTurn=!st.done&&['play','chain'].includes(act.act);
  $('#sh-steps').hidden=Boolean(LS.hosted||st.done);
  $('#sh-step-one').textContent='Skicka den nya länken till '+opp+'.';
- $('#sh-step-two').textContent='Öppna länken '+(opp==='Motståndaren'?'motståndaren':opp)+' skickar tillbaka. Då får du senaste läget.';
+ $('#sh-step-two').textContent=itsMyTurn?'Din nästa gren kan redan spelas på den här mobilen.':'Öppna den nya länken du får tillbaka när motståndaren har spelat.';
  $('#sh-done').textContent=st.done?'Till resultatet':LS.hosted?'Till matchen':itsMyTurn?'Till nästa gren':'Till matchläget';
  $('#sh-copy-status').textContent='';$('#sh-link').value=link||'';$('#sh-link').hidden=!link;$('#sh-link-label').hidden=!link;
  $('#sh-copy').textContent=link?'Kopiera matchlänken':'Kopiera meddelandet';
- if(!LS.hosted&&!st.done){$('#sh-title').textContent='Skicka ditt drag';$('#sh-sub').textContent='Din poäng är sparad. Det här är den senaste länken.';}
+ if(!LS.hosted&&!st.done){$('#sh-title').textContent='Skicka ditt drag';$('#sh-sub').textContent='Det här är den senaste länken till matchen.';}
  $('#sh-note').textContent=LS.hosted?'Den som har inbjudan kan spela som den andra spelaren. Dela den inte vidare.':'Dela öppnar delningsmenyn. Du väljer själv vem som får länken.';
  $('#sh-msg').textContent=buildShareText();
  show('#scr-share');
@@ -2400,9 +2702,11 @@ function renderEnd(st){
   requestAnimationFrame(()=>{if($('#scr-end').classList.contains('active'))mark.classList.add('celebrate');});
  }
  seenEnd.add(key);if(seenEnd.size>100)seenEnd.delete(seenEnd.values().next().value);
- $('#end-body').innerHTML='<div class="match-decision" data-end="'+(st.draw?'draw':iWon?'win':'loss')+'"><strong>'+d.heading+'</strong><p>'+d.text+(st.final?' <small>(du först)</small>':'')+'</p></div><div class="end-round-wrap"><h3>Så slutade grenarna</h3>'+roundPills(st)+standingRows(st)+roundDecisions(st)+'</div>';
+ const card=$('#end-decision');card.dataset.end=st.draw?'draw':iWon?'win':'loss';
+ card.innerHTML='<strong>'+d.heading+'</strong><p>'+d.text+(st.final?' <small>(du först)</small>':'')+'</p>';
+ $('#end-body').innerHTML='<div class="end-round-wrap"><h3>Så slutade grenarna</h3>'+roundPills(st)+standingRows(st)+roundDecisions(st)+'</div>';
  const rw=applyRewardsOnce(st);
- $('#end-rewards').innerHTML=rw;
+ $('#end-rewards').innerHTML=rw;$('#end-rewards').hidden=!rw;
  Rival.record(st);Rival.result();
  $('#end-replay').hidden=!st.final?.moveLog.length;
  $('#end-share').hidden=Boolean(LS.hosted);
@@ -2425,14 +2729,25 @@ const Replay={
    }
   }
   if(!this.frames.length)return;
-  this.index=0;this.render();show('#scr-replay');
+  this.index=0;this.makeJumps();this.render();show('#scr-replay');
  },
- step(delta){const i=this.index+delta;if(i<0||i>=this.frames.length)return;this.index=i;this.render();},
+ name(p){return p===LS.me?'Du':namesOr(p);},
+ makeJumps(){
+  const quick=$('#rp-jump-buttons'),long=$('#rp-jump-long'),select=$('#rp-jump-select'),extended=this.frames.length>8;
+  quick.hidden=extended;long.hidden=!extended;quick.replaceChildren();select.replaceChildren();
+  for(const [i,{p,att,n}] of this.frames.entries()){
+   const label='Drag '+(i+1)+' av '+this.frames.length+' · '+this.name(p)+(att?' · Omspel':'')+' · tur '+n;
+   if(extended){const option=new Option(label,i);select.append(option);continue;}
+   const b=document.createElement('button'),tag=document.createElement('small');b.type='button';b.dataset.jump=i;b.append(String(i+1));b.setAttribute('aria-label',label);tag.textContent=p===LS.me?'Du':'Motst.';b.append(tag);quick.append(b);
+  }
+ },
+ go(i){if(!Number.isInteger(i)||i===this.index||i<0||i>=this.frames.length)return false;this.index=i;this.render();return true;},
+ step(delta){this.go(this.index+delta);},
  render(){
   const {p,att,n,cs,path,r}=this.frames[this.index];
   const pos=i=>'ABCDEF'[i%6]+(Math.floor(i/6)+1);
   const board=$('#replay-board');board.replaceChildren();
-  const marks=new Set(cs.marks);
+  const marks=new Set(cs.marks),hit=new Set(GV.chainNeighbors(r.land).filter(i=>GV.cellType(cs.board[i])===GV.CH.GUARD&&!cs.guardsHit.includes(cs.guardIds[i]??i)));
   for(let i=0;i<36;i++){
    const d=document.createElement('div');d.className='ch';
    const lbl=Chain.cellLabel.call({cs},i),bg=Chain.cellBg.call({cs},i);
@@ -2445,6 +2760,9 @@ const Replay={
     const step=document.createElement('span');step.className='path-step';step.textContent=k+1;d.append(step);
     d.classList.add(i===r.land?'replay-target':'replay-passed');
    }
+   const bubble=k>=0&&GV.cellType(cs.board[i])===GV.CH.BUBBLE&&!cs.rescued.includes(cs.bubbleIds[i]??i);
+   if(hit.has(i)||bubble){const badge=document.createElement('span');badge.className='replay-action';badge.textContent=bubble?(marks.has(i)?'0p':'+'+GV.SCORING.chain.rescue):'+'+GV.SCORING.chain.guard;d.classList.add(bubble?'replay-bubble':'replay-guard');d.append(badge);}
+   if(i===r.land){const badge=document.createElement('span');badge.className='replay-action';badge.textContent='MÅL';if(bubble)badge.textContent+=' '+(marks.has(i)?'0p':'+'+GV.SCORING.chain.rescue);d.querySelector('.replay-action')?.remove();d.append(badge);}
    board.append(d);
   }
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('chain-trace');svg.setAttribute('viewBox','0 0 600 600');svg.setAttribute('preserveAspectRatio','none');
@@ -2453,14 +2771,18 @@ const Replay={
   $('#rp-label').textContent=(p===LS.me?'Du':namesOr(p))+' · Drag '+n+(att?' · Omspel':'');
   $('#rp-score').textContent='+'+r.sc.toLocaleString('sv-SE')+' p';
   $('#rp-steps').textContent=(this.index+1)+' av '+this.frames.length+' · '+[cs.avatar,...path].map(pos).join(' → ');
-  const parts=r.parts.map(x=>[x.label,'+'+x.pts]);
-  if(r.glueSent)parts.push(['Skickade klister','1']);
-  parts.push(['Total efter draget',(cs.score+r.sc).toLocaleString('sv-SE')+' p']);
-  $('#rp-parts').replaceChildren(...parts.map(([label,value])=>{
-   const row=document.createElement('div');row.className='stat';
+  const parts=r.parts.map(x=>[x.label,'+'+x.pts,/sockervakt/i.test(x.label)?'guard':/bubbel/i.test(x.label)?'bubble':'points']);
+  const marked=path.filter(i=>marks.has(i)&&GV.cellType(cs.board[i])===GV.CH.BUBBLE&&!cs.rescued.includes(cs.bubbleIds[i]??i)).length;
+  if(marked)parts.push([marked===1?'Märkt bubbla räddad':marked+' märkta bubblor räddade','0 p','bubble']);
+  if(r.glueSent)parts.push(['Skickade klister','1','glue']);
+  parts.push(['Total efter draget',(cs.score+r.sc).toLocaleString('sv-SE')+' p','total']);
+  $('#rp-parts').replaceChildren(...parts.map(([label,value,kind])=>{
+   const row=document.createElement('div');row.className='stat';row.dataset.replay=kind;
    for(const text of [label,value]){const span=document.createElement('span');span.textContent=text;row.append(span);}
    return row;
   }));
+  for(const b of $('#rp-jump-buttons').children){if(+b.dataset.jump===this.index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');}
+  $('#rp-jump-select').value=this.index;
   const prev=$('#rp-prev'),next=$('#rp-next'),focused=document.activeElement;
   prev.disabled=this.index===0;next.disabled=this.index===this.frames.length-1;
   if(focused===prev&&prev.disabled)next.focus({preventScroll:true});
@@ -2645,25 +2967,37 @@ const Workshop={
  levels:[
   {id:'cross',name:'Krysset',goal:'Mål: poppa två rader med en bit',target:260,grid:['......','..2...','..2...','22....','......','.11...'],hand:[[0,2]]},
   {id:'tower',name:'Fem på höjden',goal:'Mål: minst 140 poäng med en bit',target:140,grid:['....1.','....1.','......','......','......','.11...'],hand:[[2,1]]},
-  {id:'order',name:'Ordning på bonusarna',goal:'Blå är redan poppad · minst 800 p med två bitar',target:800,mask:1,grid:['.....1','.2...1','.2....','..22..','......','......'],hand:[[0,2],[2,1]]}
+  {id:'order',name:'Ordning på bonusarna',goal:'Blå är redan poppad · minst 800 p med två bitar',target:800,mask:1,grid:['.....1','.2...1','.2....','..22..','......','......'],hand:[[0,2],[2,1]]},
+  {id:'switchpath',kind:'chain',name:'Färgbytet',goal:'Minst 40 p · hitta vägen genom den rosa växlaren',target:40,seed:301,grid:['......','..0R22','..0...','..@...','.1....','.11...']},
+  {id:'guardpath',kind:'chain',name:'Vakten vid hörnet',goal:'Minst 150 p · rädda bubblan och landa bredvid vakten',target:150,seed:302,grid:['......','..b.v.','.0000.','.@....','.2....','.22...']},
+  {id:'chargepath',kind:'chain',name:'Använd laddningen',goal:'Minst 105 p · du börjar laddad med ×1,5',target:105,seed:303,charged:true,grid:['......','..00b0','..0...','..@...','.1....','.11...']}
  ],
+ chainState(level){
+  const cs=GV.newChainState(level.seed),symbols={'.':-1,'@':-2,'0':0,'1':1,'2':2,'b':GV.CH.BUBBLE,'v':GV.CH.GUARD,'k':GV.CH.CLOCK,'R':GV.CH.SWITCH+2*8};
+  cs.board=[...level.grid.join('')].map(c=>symbols[c]);cs.avatar=cs.board.indexOf(-2);cs.guardIds={};cs.bubbleIds={};cs.idc=1;cs.charged=!!level.charged;
+  cs.board.forEach((t,i)=>{if(t===GV.CH.GUARD)cs.guardIds[i]=cs.idc++;if(t===GV.CH.BUBBLE)cs.bubbleIds[i]=cs.idc++;});
+  return cs;
+ },
  records(){try{const d=JSON.parse(localStorage.getItem(this.key));return {...(d||{}),...this.cache};}catch(_){return {...this.cache};}},
  count(){const data=this.records();return this.levels.filter(l=>Number.isSafeInteger(data[l.id])&&data[l.id]>=l.target).length;},
  badge(){$('#work-count').textContent=this.count()+'/'+this.levels.length+' klara';},
  open(result){
   const records=this.records(),box=$('#work-result');box.hidden=!result;$('#work-retry').hidden=!result;
   box.textContent=result?(result.win?'Provet klart! ':'Inte riktigt där än. ')+result.score+' p · mål '+result.target+' p.':'';
-  $('#work-list').replaceChildren(...this.levels.map((level,i)=>{
+  $('#work-list').replaceChildren(...['sprint','chain'].map(group=>{
+   const section=document.createElement('section'),heading=document.createElement('h3');section.className='work-group';section.dataset.group=group;heading.textContent=group==='chain'?'Gelégläntan':'Gelésprinten';section.append(heading);
+   section.append(...this.levels.filter(level=>(level.kind||'sprint')===group).map((level,i)=>{
    const btn=document.createElement('button');btn.type='button';btn.dataset.work=level.id;
    const title=document.createElement('strong'),small=document.createElement('small'),state=document.createElement('b');
    title.textContent=(i+1)+'. '+level.name;small.textContent=level.goal;state.textContent=records[level.id]>=level.target?'✓ '+records[level.id]+' p':'Spela ›';
    btn.append(title,small,state);btn.onclick=()=>this.start(level);return btn;
+   }));return section;
   }));
   this.badge();show('#scr-workshop');
  },
- start(level){if(!level)return;this.last=level;wakeAudio();Sprint.start(0,{practice:true,workshop:level});},
+ start(level){if(!level)return;this.last=level;wakeAudio();if(level.kind==='chain'){Chain.moveIndex=0;Chain.start(0,{practice:true,workshop:level});}else Sprint.start(0,{practice:true,workshop:level});},
  finish(level,score){
-  Sprint.running=false;clearSprintDrag();const win=score>=level.target;
+  if(level.kind!=='chain'){Sprint.running=false;clearSprintDrag();}const win=score>=level.target;
   if(win){
    const data=this.records();if(!data[level.id]||score>data[level.id]){data[level.id]=score;this.cache=data;try{localStorage.setItem(this.key,JSON.stringify(data));}catch(_){}}
    sfx('jackpot');
@@ -2675,24 +3009,40 @@ $('#btn-workshop').addEventListener('click',()=>Workshop.open());
 $('#work-retry').addEventListener('click',()=>Workshop.start(Workshop.last));
 $('#work-home').addEventListener('click',()=>{refreshStart();show('#scr-start');});
 const Course={
- ms:25000, key:'gv-hunt-course-v1', recent:null,
+ ms:25000, gold:7600, silver:12000, key:'gv-hunt-course-v1', recent:null,
  items:[[165,333,0,0],[112,302,0,1],[78,245,0,2],[115,176,1,0],[181,129,1,1],[244,103,1,2],[298,155,2,0],[274,224,2,1],[229,279,2,2],[290,344,0,0],[261,410,0,1],[188,433,0,2]],
  best(){try{const v=Number(localStorage.getItem(this.key));if(v>0&&v<=this.ms)return this.recent?Math.min(v,this.recent):v;}catch(_){}return this.recent;},
  time(ms){return (Math.ceil(ms/100)/10).toLocaleString('sv-SE',{minimumFractionDigits:1,maximumFractionDigits:1})+' s';},
- rank(ms){return ms<=7600?'Guld':ms<=12000?'Silver':'Brons';},
+ rank(ms){return ms<=this.gold?'Guld':ms<=this.silver?'Silver':'Brons';},
+ gap(ms,goal=false){return ms<100?'mindre än 0,1 s':this.time(goal?ms:Math.round(ms/100)*100);},
  badge(){const best=this.best();$('#course-homebest').textContent=best?this.rank(best)+' · '+this.time(best):'Jaga din bästa tid';},
  open(out){
   const best=this.best();$('#course-title').textContent=out?(out.win?'Bilden klar!':'Tiden tog slut'):'Bildbanan';
   $('#course-medal').textContent=out?(out.win?this.rank(out.ms)+' · '+this.time(out.ms):out.n+'/12 bildrutor'):'Guld ≤ 7,6 s · Silver ≤ 12 s';
-  $('#course-description').textContent=out?(out.record?'Nytt personligt rekord.':out.win?'Alla 12 rutor avslöjade.':'Byt väg och prova igen. Paus räknas inte.'):'Brons när bilden blir klar. Inga mynt eller matchpoäng.';
-  $('#course-best').textContent=best?'Bäst på den här mobilen: '+this.time(best):'';
+  $('#course-description').textContent=out?(out.win?(out.record?(out.prior?'Nytt personligt rekord.':'Din första tid på banan.'):'Alla 12 rutor avslöjade.'):'Bilden blev inte klar i tid. Paus räknas inte.'):'Brons när bilden blir klar. Inga mynt eller matchpoäng.';
+  $('#course-rules').hidden=!!out;
+  const showText=(id,text)=>{const el=$('#course-'+id);el.hidden=!text;el.textContent=text;};
+  showText('best',best?'Bäst på den här mobilen: '+this.time(best):'');
+  const delta=out?.win&&out.prior?out.ms-out.prior:null;
+  $('#course-delta').dataset.kind=delta>0?'slower':'faster';
+  showText('delta',delta===null?'':delta===0?'Tangerat rekord':this.gap(Math.abs(delta))+(delta<0?' snabbare än tidigare rekord':' långsammare än rekordet'));
+  const sizes=[['liten','små'],['mellanstor','mellanstora'],['stor','stora']];
+  const remaining=out?.counts?.map((n,i)=>n?n+' '+sizes[i][n===1?0:1]:'').filter(Boolean)||[];
+  showText('detail',out&&!out.win&&remaining.length?'Kvar: '+remaining.join(' · '):'');
+  const target=out?.win?(out.ms>this.silver?['Silver',this.silver]:out.ms>this.gold?['Guld',this.gold]:null):null;
+  showText('goal',target?'Till '+target[0].toLowerCase()+': kapa '+this.gap(out.ms-target[1],true) : '');
+  const pips=$('#course-pips');pips.hidden=!out;pips.replaceChildren(...(out?Array.from({length:12},(_,i)=>{const symbol=document.createElement('i');symbol.classList.toggle('done',i<out.n);return symbol;}):[]));
+  const medals=$('#course-medals');medals.hidden=!out?.win;medals.replaceChildren(...(out?.win?[["Guld",'≤ '+this.time(this.gold)],["Silver",'≤ '+this.time(this.silver)],["Brons",'Bilden klar']].map(([type,caption])=>{
+   const li=document.createElement('li'),head=document.createElement('b'),small=document.createElement('small');if(this.rank(out.ms)===type)li.setAttribute('aria-current','true');head.textContent=type;small.textContent=caption;li.append(head,small);return li;
+  }):[]));
   $('#course-play').textContent=out?'Försök igen':'Spela bildbanan';this.badge();show('#scr-course');
  },
  start(){wakeAudio();Hunt.start(0,{practice:true,course:true});Hunt.beginPlay();},
- finish(n,left){
+ finish(n,left,jellies=[]){
   const ms=Math.max(1,Math.round(this.ms-left)),best=this.best(),win=n===12,record=win&&(!best||ms<best);
+  const counts=[0,0,0];for(const j of jellies)if(j.type==='n'&&j.size>=0&&j.size<counts.length)counts[j.size]++;
   if(record){this.recent=ms;try{localStorage.setItem(this.key,String(ms));}catch(_){}sfx('jackpot');}
-  this.open({n,ms,win,record});
+  this.open({n,ms,win,record,prior:best,counts});
  }
 };
 $('#btn-course').addEventListener('click',()=>Course.open());
@@ -2712,7 +3062,18 @@ const Daily={
  },
  best(day){const n=this.records()[day];return Number.isSafeInteger(n)&&n>=0?n:null;},
  button(){const n=this.best(this.day());$('#daily-best').textContent=n===null?'Spela ›':n.toLocaleString('sv-SE')+' p bäst';},
- start(){wakeAudio();Chain.moveIndex=0;Chain.start(0,{practice:true,daily:{day:this.day(),points:[]}});},
+ start(day=this.day()){wakeAudio();Chain.moveIndex=0;Chain.start(0,{practice:true,daily:{day,points:[],receipts:[]}});},
+ score(n){return n.toLocaleString('sv-SE')+' p';},
+ review(i){
+  const run=this.run,n=run?.points[i];if(n===undefined)return;
+  const summary=run.receipts?.[i];
+  for(const b of $('#daily-parts').children)b.setAttribute('aria-pressed',String(+b.dataset.dailyMove===i));
+  $('#daily-step').textContent='Drag '+(i+1)+' · '+this.score(n)+(n===Math.min(...run.points)?' · Lägsta poäng':'');
+  $('#daily-why').textContent=summary?summary.parts.map(x=>x.label+' +'+this.score(x.pts)).join(' · ')||'Ingen poäng på det draget.':'Poängdetaljer saknas för draget.';
+  const charge=$('#daily-charge');charge.hidden=!summary||i>=run.points.length-1;
+  if(!charge.hidden){const needed=GV.SCORING.chain.chainForCharge;charge.textContent=summary.charge?summary.length+' rutor laddade nästa drag med ×1,5.':summary.length+' rutor. '+needed+' krävs för ×1,5 nästa drag.';}
+  else charge.textContent='';
+ },
  finish(session){
   const total=session.points.reduce((sum,n)=>sum+n,0),best=this.best(session.day),isRecord=best===null||total>best;
   let record=best;
@@ -2722,18 +3083,24 @@ const Daily={
    this.memory=Object.fromEntries(keys.map(k=>[k,data[k]]));
    try{localStorage.setItem(this.key,JSON.stringify(this.memory));}catch(_){}
   }
-  const score=n=>n.toLocaleString('sv-SE')+' p';
+  this.run=session;const score=n=>this.score(n);
   $('#daily-date').textContent='DAGENS FYRA · '+session.day.slice(8)+'/'+session.day.slice(5,7);
   $('#daily-title').textContent=isRecord?(best===null?'Fyra drag klara':'Nytt dagsrekord!'):'Fyra drag klara';
   $('#daily-total').textContent=score(total);
   $('#daily-record').textContent='Bäst på den här mobilen: '+score(record);
-  $('#daily-parts').innerHTML=session.points.map((n,i)=>'<div class="stat"><span>Drag '+(i+1)+'</span><span>+'+score(n)+'</span></div>').join('');
+  const compare=$('#daily-compare'),delta=best===null?null:total-best;compare.hidden=delta===null;compare.dataset.delta=delta>0?'up':delta<0?'down':'same';
+  compare.textContent=delta===null?'':delta===0?'Tangerat rekord':score(Math.abs(delta))+(delta>0?' över tidigare rekord':' under rekordet');
+  $('#daily-parts').replaceChildren(...session.points.map((n,i)=>{
+   const b=document.createElement('button'),label=document.createElement('span'),points=document.createElement('span');b.type='button';b.className='stat';b.dataset.dailyMove=i;b.setAttribute('aria-label','Drag '+(i+1)+', '+score(n));b.setAttribute('aria-controls','daily-detail');label.textContent='Drag '+(i+1);points.textContent='+'+score(n);b.append(label,points);return b;
+  }));
+  this.review(session.points.indexOf(Math.min(...session.points)));
   this.button();show('#scr-daily');
  }
 };
 $('#btn-daily').addEventListener('click',()=>Daily.start());
-$('#daily-retry').addEventListener('click',()=>Daily.start());
-$('#daily-home').addEventListener('click',()=>{refreshStart();show('#scr-start');});
+$('#daily-parts').addEventListener('click',e=>{const b=e.target.closest('[data-daily-move]');if(b)Daily.review(+b.dataset.dailyMove);});
+$('#daily-retry').addEventListener('click',()=>Daily.start(Daily.run?.day));
+$('#daily-home').addEventListener('click',()=>{Daily.run=null;refreshStart();show('#scr-start');});
 function refreshStart(){
  Daily.button();Workshop.badge();Course.badge();
  const st=deriveLocal();
@@ -2876,6 +3243,13 @@ $('#wt-push').addEventListener('click',async()=>{const r=await hostedPush();if(r
 $('#wt-practice').addEventListener('click',()=>{wakeAudio();Sprint.start(0,{practice:true});Sprint.beginPlay();});
 $('#wt-home').addEventListener('click',()=>{refreshStart();show('#scr-start');});
 $('#end-replay').addEventListener('click',()=>Replay.open(deriveLocal()));
+$('#rp-jump-buttons').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)Replay.go(+b.dataset.jump);});
+$('#rp-jump-buttons').addEventListener('keydown',e=>{
+ if(!e.target.matches('[data-jump]')||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ const from=+e.target.dataset.jump,i={ArrowLeft:from-1,ArrowRight:from+1,Home:0,End:Replay.frames.length-1}[e.key];
+ if(!Number.isInteger(i))return;e.preventDefault();Replay.go(i);$('#rp-jump-buttons').children[i]?.focus({preventScroll:true});
+});
+$('#rp-jump-select').addEventListener('change',e=>Replay.go(Number(e.target.value)));
 $('#rp-prev').addEventListener('click',()=>Replay.step(-1));
 $('#rp-next').addEventListener('click',()=>Replay.step(1));
 $('#rp-back').addEventListener('click',()=>{Replay.frames=[];show('#scr-end');$('#end-replay').focus({preventScroll:true});});
@@ -2885,7 +3259,14 @@ $('#end-home').addEventListener('click',()=>{refreshStart();show('#scr-start');}
 $('#sp-rotate').addEventListener('click',()=>Sprint.rotate());
 $('#sp-pause').addEventListener('click',()=>{if(Guide.is('sp')){showPause(true);return;}Sprint.pause();});
 $('#hu-pause').addEventListener('click',()=>{if(Guide.is('hu')&&Guide.paused){showPause(true);return;}Hunt.pause();});
-$('#ovl-home').addEventListener('click',()=>{if(Guide.active){Guide.leave();return;}showPause(false);refreshStart();show('#scr-start');});
+function pauseHome(){showPause(false);refreshStart();show('#scr-start');}
+$('#ovl-home').addEventListener('click',()=>{
+ const {kind}=pauseKind();if(kind==='guide'){Guide.leave();return;}
+ if(kind==='practice'){pauseRepaint(true);$('#ovl-stay').focus({preventScroll:true});return;}
+ pauseHome();
+});
+$('#ovl-stay').addEventListener('click',()=>{pauseRepaint();$('#ovl-home').focus({preventScroll:true});});
+$('#ovl-discard').addEventListener('click',e=>{if(e.detail>1||$('#ovl-confirm').hidden||pauseKind().kind!=='practice')return;pauseHome();});
 $('#ovl-resume').addEventListener('click',()=>{wakeAudio();
  if(Guide.is('sp')||(Guide.is('hu')&&Guide.paused)){showPause(false);return;}
  if($('#scr-sprint').classList.contains('active'))Sprint.resume();
